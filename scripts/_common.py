@@ -150,8 +150,9 @@ def commit_and_push(
     changed = git("diff", "--cached", "--name-only", cwd=cwd).splitlines()
     log(f"变更 {len(changed)} 个文件，示例：{changed[:5]}")
 
-    git("-c", "user.name=github-actions[bot]",
-        "-c", "user.email=41898282+github-actions[bot]@users.noreply.github.com",
+    # 提交作者统一到仓库所有者，避免 GitHub Actions 的 bot 身份出现在 Contributors 里
+    git("-c", "user.name=baipinaaa",
+        "-c", "user.email=baipinaaa@users.noreply.github.com",
         "commit", "-q", "-m", message, cwd=cwd)
 
     if not push:
