@@ -924,6 +924,10 @@ setFrame = function(slot0, slot1, slot2)
 	end
 end
 
+slot7 = setmetatable({}, {
+	__mode = "k"
+})
+
 setIconColorful = function(slot0, slot1, slot2, slot3)
 	slot3 = slot3 or {
 		[ItemRarity.SSR] = {
@@ -933,15 +937,17 @@ setIconColorful = function(slot0, slot1, slot2, slot3)
 			end
 		}
 	}
-	slot4 = findTF(slot0, "icon_bg/frame")
+	uv0[slot4] = uv0[findTF(slot0, "icon_bg/frame")] or {}
+	slot5 = uv0[slot4]
 
-	for slot8, slot9 in pairs(slot3) do
-		slot11 = slot9.active(slot1, slot2)
+	for slot9, slot10 in pairs(slot3) do
+		slot11 = slot10.name
+		slot5[slot11] = slot10.active(slot1, slot2) and true or false
 
-		if slot4.Find(slot4, slot9.name .. "(Clone)") then
-			setActive(slot12, slot11)
-		elseif slot11 then
-			LoadAndInstantiateAsync("ui", string.lower(slot10), function (slot0)
+		if slot4:Find(slot11 .. "(Clone)") then
+			setActive(slot13, slot12)
+		elseif slot12 then
+			LoadAndInstantiateAsync("ui", string.lower(slot11), function (slot0)
 				if IsNil(uv0) or uv1:Find(uv2 .. "(Clone)") then
 					Object.Destroy(slot0)
 				else
@@ -962,7 +968,7 @@ setIconColorful = function(slot0, slot1, slot2, slot3)
 
 					setParent(slot0, uv1)
 					tf(slot0):SetSiblingIndex(slot3)
-					setActive(slot0, uv4)
+					setActive(slot0, uv4[uv1] ~= nil and slot4[uv2] == true)
 				end
 			end)
 		end
@@ -990,7 +996,7 @@ setIconStars = function(slot0, slot1, slot2)
 	setActive(slot4, true)
 end
 
-slot7 = function(slot0, slot1)
+slot8 = function(slot0, slot1)
 	if not IsNil(findTF(slot0, "icon_bg/slv")) then
 		setActive(slot2, slot1 > 0)
 		setText(findTF(slot2, "Text"), slot1)
@@ -1202,15 +1208,19 @@ updateIslandWatherCollect = function(slot0, slot1)
 end
 
 updateWorldItem = function(slot0, slot1, slot2)
-	slot2 = slot2 or {}
 	slot3 = ItemRarity.Rarity2Print(slot1:getConfig("rarity"))
 
 	GetImageSpriteFromAtlasAsync("weaponframes", "bg" .. slot3, findTF(slot0, "icon_bg"))
 	setFrame(findTF(slot0, "icon_bg/frame"), slot3)
 	GetImageSpriteFromAtlasAsync(slot1.icon or slot1:getConfig("icon"), "", findTF(slot0, "icon_bg/icon"))
 	setIconStars(slot0, false)
-	setIconName(slot0, slot1:getConfig("name"), slot2)
-	setIconColorful(slot0, slot1:getConfig("rarity"), slot2)
+	setIconName(slot0, slot1:getConfig("name"), slot2 or {})
+
+	if slot1.id == 101 then
+		originalPrint(" >>>>>>>>>> setting 101")
+	end
+
+	setIconColorful(slot0, slot1.getConfig(slot1, "rarity"), slot2)
 end
 
 updateWorldCollection = function(slot0, slot1, slot2)
@@ -1467,7 +1477,7 @@ returnLoveLetterMedal = function(slot0)
 	pg.PoolMgr.GetInstance():ReturnPrefab("lovelettermedal/" .. string.lower(string.gsub(slot0.name, "%(Clone%)", "")), "", slot0.gameObject)
 end
 
-slot8 = nil
+slot9 = nil
 
 findCullAndClipWorldRect = function(slot0)
 	if #slot0 == 0 then
@@ -1610,13 +1620,14 @@ updateAttire = function(slot0, slot1, slot2, slot3)
 	slot6 = nil
 
 	if slot1 == AttireConst.TYPE_CHAT_FRAME then
-		slot6 = "chat_frame"
+		slot6 = "ChatFrame4Display/" .. slot2.id
 	elseif slot1 == AttireConst.TYPE_ICON_FRAME then
-		slot6 = "icon_frame"
+		slot6 = "IconFrame4Display/" .. slot2.id
 	end
 
-	GetImageSpriteFromAtlasAsync("Props/" .. slot6, "", slot5)
+	GetImageSpriteFromAtlasAsync(slot6, "", slot5)
 	setIconName(slot0, slot2.name, slot3)
+	setIconStars(slot0, false)
 end
 
 updateAttireCombatUI = function(slot0, slot1, slot2, slot3)
@@ -1643,6 +1654,16 @@ updateCover = function(slot0, slot1, slot2)
 	GetImageSpriteFromAtlasAsync("weaponframes", "bg" .. slot3, findTF(slot0, "icon_bg"))
 	setFrame(findTF(slot0, "icon_bg/frame"), slot3)
 	GetImageSpriteFromAtlasAsync(slot1:getIcon(), "", findTF(slot0, "icon_bg/icon"))
+	setIconName(slot0, slot1:getName(), slot2)
+	setIconStars(slot0, false)
+end
+
+updateGallery = function(slot0, slot1, slot2)
+	slot3 = slot1:getDropRarity()
+
+	GetImageSpriteFromAtlasAsync("weaponframes", "bg" .. slot3, findTF(slot0, "icon_bg"))
+	setFrame(findTF(slot0, "icon_bg/frame"), slot3)
+	GetImageSpriteFromAtlasAsync(GalleryConst.DROP_ICON_PATH, "", findTF(slot0, "icon_bg/icon"))
 	setIconName(slot0, slot1:getName(), slot2)
 	setIconStars(slot0, false)
 end
@@ -1954,7 +1975,7 @@ clearDrop = function(slot0)
 	end
 end
 
-slot9 = {
+slot10 = {
 	red = Color.New(1, 0.25, 0.25),
 	blue = Color.New(0.11, 0.55, 0.64),
 	yellow = Color.New(0.92, 0.52, 0)
@@ -1980,7 +2001,7 @@ updateSkill = function(slot0, slot1, slot2, slot3)
 	end
 end
 
-slot10 = true
+slot11 = true
 
 onBackButton = function(slot0, slot1, slot2, slot3)
 	slot4 = GetOrAddComponent(slot1, "UILongPressTrigger")
@@ -2319,7 +2340,7 @@ floatAni = function(slot0, slot1, slot2, slot3)
 	return LeanTween.moveY(rtf(slot0), slot0.localPosition.y + slot1, slot2):setLoopPingPong(slot3 or 0)
 end
 
-slot11 = tostring
+slot12 = tostring
 
 tostring = function(slot0)
 	if slot0 == nil then
@@ -2416,12 +2437,12 @@ wordLegalMatch = function(slot0, slot1, slot2, slot3, slot4)
 	end
 end
 
-slot12 = string.byte("a")
-slot13 = string.byte("z")
-slot14 = string.byte("A")
-slot15 = string.byte("Z")
+slot13 = string.byte("a")
+slot14 = string.byte("z")
+slot15 = string.byte("A")
+slot16 = string.byte("Z")
 
-slot16 = function(slot0)
+slot17 = function(slot0)
 	if not slot0 then
 		return slot0
 	end
@@ -2748,7 +2769,7 @@ comma_value = function(slot0)
 	return slot1
 end
 
-slot17 = 0.2
+slot18 = 0.2
 
 SwitchPanel = function(slot0, slot1, slot2, slot3, slot4, slot5)
 	slot3 = defaultValue(slot3, uv0)
@@ -3406,9 +3427,9 @@ setScrollTextWithSize = function(slot0, slot1, slot2, slot3)
 	end
 end
 
-slot18, slot19, slot20, slot21 = nil
+slot19, slot20, slot21, slot22 = nil
 
-slot18 = function(slot0, slot1, slot2)
+slot19 = function(slot0, slot1, slot2)
 	slot3 = slot0.Find(slot0, "base")
 	slot4, slot5, slot6 = Equipment.GetInfoTrans(slot1, slot2)
 
@@ -3443,7 +3464,7 @@ slot18 = function(slot0, slot1, slot2)
 	end
 end
 
-slot19 = function(slot0, slot1, slot2, slot3)
+slot20 = function(slot0, slot1, slot2, slot3)
 	uv0(slot0, slot2, slot3)
 
 	if not slot2.sub or #slot2.sub == 0 then
@@ -3453,12 +3474,12 @@ slot19 = function(slot0, slot1, slot2, slot3)
 	uv1(slot0.Find(slot0, "subs"), slot1, slot2.sub, slot3)
 end
 
-slot20 = function(slot0, slot1, slot2, slot3)
+slot21 = function(slot0, slot1, slot2, slot3)
 	removeAllChildren(slot0)
 	uv0(slot0, slot1, slot2, slot3)
 end
 
-slot21 = function(slot0, slot1, slot2, slot3)
+slot22 = function(slot0, slot1, slot2, slot3)
 	for slot7, slot8 in ipairs(slot2) do
 		uv0(cloneTplTo(slot1, slot0), slot1, slot8, slot3)
 	end
@@ -3734,7 +3755,7 @@ DropResultIntegration = function(slot0)
 	}))
 end
 
-slot22 = function()
+slot23 = function()
 	slot0 = {}
 	slot1 = pg.TimeMgr.GetInstance():GetServerTime()
 
@@ -3876,7 +3897,7 @@ setIntimacyIcon = function(slot0, slot1, slot2)
 	})
 end
 
-slot23 = nil
+slot24 = nil
 
 nowWorld = function()
 	uv0 = uv0 or getProxy(WorldProxy)
@@ -3911,7 +3932,7 @@ parseTimeConfig = function(slot0)
 	end
 end
 
-slot24 = {
+slot25 = {
 	__add = function (slot0, slot1)
 		return NewPos(slot0.x + slot1.x, slot0.y + slot1.y)
 	end,
@@ -3956,7 +3977,7 @@ NewPos = function(slot0, slot1)
 	return slot2
 end
 
-slot25 = nil
+slot26 = nil
 
 Timekeeping = function()
 	warning(Time.realtimeSinceStartup - (uv0 or Time.realtimeSinceStartup), Time.realtimeSinceStartup)
@@ -4238,7 +4259,7 @@ CheckShipExpOverflow = function(slot0)
 	return true
 end
 
-slot26 = {
+slot27 = {
 	[17.0] = "item_type17_tip2",
 	tech = "techpackage_item_use_confirm",
 	[16.0] = "item_type16_tip2",
@@ -4325,6 +4346,15 @@ RegisterDetailButton = function(slot0, slot1, slot2)
 		[DROP_TYPE_SPWEAPON] = function ()
 			onButton(uv0, uv1, function ()
 				uv0:emit(BaseUI.ON_DROP, uv1)
+			end, SFX_PANEL)
+			setActive(uv1, true)
+		end,
+		[DROP_TYPE_GALLERY] = function ()
+			onButton(uv0, uv1, function ()
+				uv0:emit(BaseUI.ON_NEW_STYLE_DROP, {
+					useDeepShow = true,
+					drop = uv1
+				})
 			end, SFX_PANEL)
 			setActive(uv1, true)
 		end

@@ -184,27 +184,28 @@ SCENE = {
 	HOLOLIVE_MEDAL = "hololive medal",
 	MUSIC_FESTIVAL2 = "music festival 2",
 	IDOL_MEDAL_COLLECTION_SCENE3 = "IDOL_MEDAL_COLLECTION_SCENE3",
-	DOA2_MEDAL_COLLECTION_SCENE = "scene doa2 medal collection",
+	MANUALS = "MANUALS",
 	SUMMER_FEAST = "summer feast",
+	DOA2_MEDAL_COLLECTION_SCENE = "scene doa2 medal collection",
 	CARD_TOWER_CHARACTER_SELECT = "CARD_TOWER_CHARACTER_SELECT",
-	DOALINK_ISLAND = "scene DOALink Island",
 	REDPACKEY = "scene RED PACKEY",
-	GAME_HALL = "game hall",
+	DOALINK_ISLAND = "scene DOALink Island",
 	LAUNCH_BALL_TASK = "LAUNCH_BALL_TASK",
 	SSSS_ACADEMY = "SSSS ACADEMY",
-	WORLDINPICTURE = "world in picture",
+	GAME_HALL = "game hall",
 	BIANDUI = "scene biandui",
+	WORLDINPICTURE = "world in picture",
 	SIXTH_ANNIVERSARY_JP_DARK = "SIXTH_ANNIVERSARY_JP_DARK",
 	WORLD = "scene world",
 	DEPOTSCENE = "scene depot scene",
-	BACKHILL_CAMPUSFESTIVAL_2022 = "BACKHILL_CAMPUSFESTIVAL_2022",
 	SIXTH_ANNIVERSARY_JP = "SIXTH_ANNIVERSARY_JP",
 	COMMANDER_MANUAL = "commander manual",
-	ISLAND_WORLD_MAP = "island world map",
+	BACKHILL_CAMPUSFESTIVAL_2022 = "BACKHILL_CAMPUSFESTIVAL_2022",
 	COLORING = "scene coloring",
 	SENRANKAGURA_BACKHILL = "SENRANKAGURA_BACKHILL",
 	PUBLIC_GUILD = "public guild",
 	ACT_BOSS_BATTLE = "act boss battle",
+	ISLAND_WORLD_MAP = "island world map",
 	NEW_SERVER_CARNIVAL = "new server carnival",
 	CARD_PAIRS = "card pairs",
 	SCULPTURE = "sculpture",
@@ -1224,6 +1225,10 @@ slot0 = {
 	[SCENE.REVERSE_PACMAN_HOME] = function (slot0, slot1)
 		slot0.mediator = ReversePacmanHomeMediator
 		slot0.viewComponent = ReversePacmanHomeScene
+	end,
+	[SCENE.MANUALS] = function (slot0, slot1)
+		slot0.mediator = ManualsMediator
+		slot0.viewComponent = ManualsScene
 	end
 }
 
