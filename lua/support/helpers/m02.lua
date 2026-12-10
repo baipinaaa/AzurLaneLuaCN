@@ -118,86 +118,49 @@ getProxy = function(slot0)
 	return pg.m02:retrieveProxy(slot0.__cname)
 end
 
-LoadAndInstantiateAsync = function(slot0, slot1, slot2, slot3, slot4)
-	slot5, slot6 = HXSet.autoHxShift(slot0 .. "/", slot1)
-	slot5 = ResourceMgr.Inst
+LoadAny = function(slot0, slot1, slot2)
+	slot3, slot4 = HXSet.autoHxShiftPath(string.lower(slot0), slot1 or "")
 
-	slot5:getAssetAsync(slot5 .. slot6, "", uv0.Events.UnityAction_UnityEngine_Object(function (slot0)
-		uv0(Instantiate(slot0))
-	end), defaultValue(slot3, true), defaultValue(slot4, true))
+	return pg.PoolMgr.GetInstance():LoadPoolAsset(slot3, slot4, slot2)
 end
 
-LoadAndInstantiateSync = function(slot0, slot1, slot2, slot3)
-	slot4, slot5 = HXSet.autoHxShift(slot0 .. "/", slot1)
+LoadAnyAsync = function(slot0, slot1, slot2, slot3)
+	slot4, slot5 = HXSet.autoHxShiftPath(string.lower(slot0), slot1 or "")
 
-	return Instantiate(ResourceMgr.Inst:getAssetSync(slot4 .. slot5, "", defaultValue(slot2, true), defaultValue(slot3, true)))
+	pg.PoolMgr.GetInstance():LoadPoolAssetAsync(slot4, slot5, slot2, slot3)
+end
+
+LoadSprite = function(slot0, slot1)
+	slot2, slot3 = HXSet.autoHxShiftPath(string.lower(slot0), slot1 or "")
+
+	return pg.PoolMgr.GetInstance():LoadPoolAsset(slot2, slot3, typeof(Sprite))
+end
+
+LoadSpriteAsync = function(slot0, slot1, slot2)
+	slot3, slot4 = HXSet.autoHxShiftPath(string.lower(slot0), slot1 or "")
+
+	pg.PoolMgr.GetInstance():LoadPoolAssetAsync(slot3, slot4, typeof(Sprite), slot2)
 end
 
 slot1 = {}
 
-LoadSprite = function(slot0, slot1)
-	return LoadAny(slot0, slot1, typeof(Sprite))
-end
-
-LoadSpriteAtlasAsync = function(slot0, slot1, slot2)
-	LoadAnyAsync(slot0, slot1, typeof(Sprite), slot2)
-end
-
-LoadSpriteAsync = function(slot0, slot1)
-	LoadSpriteAtlasAsync(slot0, "", slot1)
-end
-
-LoadAny = function(slot0, slot1, slot2)
-	slot3, slot4 = HXSet.autoHxShiftPath(slot0, slot1)
-
-	return AssetBundleHelper.LoadAsset(slot3, slot4, slot2, false, nil, true)
-end
-
-LoadAnyAsync = function(slot0, slot1, slot2, slot3)
-	slot4, slot5 = HXSet.autoHxShiftPath(slot0, slot1)
-
-	AssetBundleHelper.LoadAsset(slot4, slot5, slot2, true, slot3, true)
-end
-
-LoadImageSpriteAtlasAsync = function(slot0, slot1, slot2, slot3)
+LoadImageSpriteAsync = function(slot0, slot1, slot2, slot3)
 	slot4 = slot2:GetComponent(typeof(Image))
 	slot4.enabled = false
 	uv0[slot4] = slot0
 
-	LoadSpriteAtlasAsync(slot0, slot1, function (slot0)
-		if not IsNil(uv0) and uv1[uv0] == uv2 then
-			uv1[uv0] = nil
-			uv0.enabled = true
-			uv0.sprite = slot0
-
-			if uv3 then
-				uv0:SetNativeSize()
-			end
+	LoadSpriteAsync(slot0, slot1, function (slot0)
+		if IsNil(uv0) or uv1[uv0] ~= uv2 then
+			return
 		end
-	end)
-end
 
-LoadImageSpriteAsync = function(slot0, slot1, slot2)
-	LoadImageSpriteAtlasAsync(slot0, nil, slot1, slot2)
-end
+		uv1[uv0] = nil
+		uv0.enabled = true
+		uv0.sprite = slot0
 
-GetSpriteFromAtlas = function(slot0, slot1)
-	slot3, slot4 = HXSet.autoHxShiftPath(slot0, slot1)
-	slot3 = PoolMgr.GetInstance()
-
-	slot3:GetSprite(slot3, slot4, false, function (slot0)
-		uv0 = slot0
-	end)
-
-	return nil
-end
-
-GetSpriteFromAtlasAsync = function(slot0, slot1, slot2)
-	slot3, slot4 = HXSet.autoHxShiftPath(slot0, slot1)
-	slot3 = PoolMgr.GetInstance()
-
-	slot3:GetSprite(slot3, slot4, true, function (slot0)
-		uv0(slot0)
+		if uv3 then
+			uv0:SetNativeSize()
+		end
 	end)
 end
 
@@ -207,7 +170,7 @@ GetImageSpriteFromAtlasAsync = function(slot0, slot1, slot2, slot3)
 	slot4.enabled = false
 	uv0[slot4] = slot0 .. slot1
 
-	GetSpriteFromAtlasAsync(slot0, slot1, function (slot0)
+	LoadSpriteAsync(slot0, slot1, function (slot0)
 		if not IsNil(uv0) and uv1[uv0] == uv2 .. uv3 then
 			uv1[uv0] = nil
 			uv0.enabled = true
@@ -220,31 +183,8 @@ GetImageSpriteFromAtlasAsync = function(slot0, slot1, slot2, slot3)
 	end)
 end
 
-GetPrefabFromAtlasAsync = function(slot0, slot1, slot2)
-	slot3 = pg.PoolMgr.GetInstance()
-	uv0[slot1] = slot0
-
-	slot3:GetPrefab(slot0, "", true, function (slot0)
-		if IsNil(uv0) or uv1[uv0] ~= uv2 then
-			uv3:ReturnPrefab(uv2, "", slot0)
-
-			return
-		elseif tf(uv0):Find(slot0.name) then
-			uv3:ReturnPrefab(uv2, "", slot0)
-
-			slot0 = tf(uv0):Find(slot0.name).gameObject
-		else
-			setParent(slot0, uv0)
-		end
-
-		uv1[uv0] = nil
-
-		uv4(slot0)
-	end)
-end
-
 SetAction = function(slot0, slot1, slot2)
-	slot3 = GetComponent(slot0, "SkeletonGraphic").AnimationState
+	slot3 = GetComponent(slot0, "SkeletonAnimation").AnimationState
 
 	slot3:SetAnimation(0, slot1, defaultValue(slot2, true))
 	slot3:Update(Time.deltaTime)
@@ -276,12 +216,10 @@ emojiText = function(slot0, slot1)
 
 		return "<quad material=" .. uv1 .. " />"
 	end)
-	slot15 = false
-	slot16 = nil
-	slot11 = AssetBundleHelper.LoadManyAssets("emojis", underscore.keys(slot9), nil, slot15, slot16, true)
+	slot11 = AssetBundleHelper.LoadManyAssets("emojis", underscore.keys(slot9))
 
-	for slot15, slot16 in pairs(slot9) do
-		slot16.mainTexture = slot11[slot15]
+	for slot15, slot16 in ipairs(underscore.keys(slot9)) do
+		slot9[slot16].mainTexture = slot11[slot15]
 	end
 
 	slot2.text = slot10
@@ -293,99 +231,31 @@ setPaintingImg = function(slot0, slot1)
 	resetAspectRatio(slot0)
 end
 
-setPaintingPrefab = function(slot0, slot1, slot2, slot3, slot4, slot5)
-	slot6 = findTF(slot0, "fitter")
-
-	assert(slot6, "请添加子物体fitter")
-	removeAllChildren(slot6)
-
-	slot7 = GetOrAddComponent(slot6, "PaintingScaler")
-	slot7.FrameName = slot2 or ""
-	slot7.Tween = 1
-	slot8 = slot1
-
-	if not slot3 and checkABExist("painting/" .. slot1 .. "_n") and PlayerPrefs.GetInt("paint_hide_other_obj_" .. slot1, 0) ~= 0 then
-		slot1 = slot1 .. "_n"
-	end
-
-	slot9 = PoolMgr.GetInstance()
-
-	slot9:GetPainting(slot1, false, function (slot0)
-		setParent(slot0, uv0, false)
-
-		if not IsNil(findTF(slot0, "Touch")) then
-			setActive(slot1, false)
-		end
-
-		if not IsNil(findTF(slot0, "hx")) then
-			setActive(slot2, HXSet.isHx())
-		end
-
-		ShipExpressionHelper.SetExpression(uv0:GetChild(0), uv1)
-		existCall(uv2)
-	end)
-	PaintingShiftTransform(slot6, slot2, slot4)
-end
-
 slot2 = {}
-
-setPaintingPrefabAsync = function(slot0, slot1, slot2, slot3, slot4)
-	slot5 = slot1
-
-	if checkABExist("painting/" .. slot1 .. "_n") and PlayerPrefs.GetInt("paint_hide_other_obj_" .. slot1, 0) ~= 0 then
-		slot1 = slot1 .. "_n"
-	end
-
-	LoadPaintingPrefabAsync(slot0, slot5, slot1, slot2, slot3, slot4)
-end
-
-LoadPaintingPrefabAsync = function(slot0, slot1, slot2, slot3, slot4, slot5)
-	slot6 = findTF(slot0, "fitter")
-
-	assert(slot6, "请添加子物体fitter")
-	removeAllChildren(slot6)
-
-	slot7 = GetOrAddComponent(slot6, "PaintingScaler")
-	slot7.FrameName = slot3 or ""
-	slot7.Tween = 1
-	uv0[slot0] = slot2
-
-	PoolMgr.GetInstance():GetPainting(slot2, true, function (slot0)
-		if IsNil(uv0) or uv1[uv0] ~= uv2 then
-			PoolMgr.GetInstance():ReturnPainting(uv2, slot0)
-
-			return
-		else
-			setParent(slot0, uv3, false)
-
-			uv1[uv0] = nil
-
-			ShipExpressionHelper.SetExpression(slot0, uv4)
-		end
-
-		if not IsNil(findTF(slot0, "Touch")) then
-			setActive(slot1, false)
-		end
-
-		if not IsNil(findTF(slot0, "Drag")) then
-			setActive(slot2, false)
-		end
-
-		if not IsNil(findTF(slot0, "hx")) then
-			setActive(slot3, HXSet.isHx())
-		end
-
-		if uv5 then
-			uv5(slot0)
-		end
-	end)
-	PaintingShiftTransform(slot6, slot3, slot5)
-end
-
 slot3 = {
 	pifu = "skin_card_shift",
 	biandui = "formation_shift"
 }
+
+checkCullResume = function(slot0, slot1)
+	if IsNil(slot0) then
+		return true
+	end
+
+	if slot1 or not IsNil(GetComponent(slot0, "CanvasRenderer")) and not ReflectionHelp.RefCallMethodEx(typeof("UnityEngine.CanvasRenderer"), "GetMaterial", slot3, {
+		typeof("System.Int32")
+	}, {
+		0
+	}) then
+		for slot7, slot8 in ipairs(slot0:GetComponentsInChildren(typeof(uv0.UI.Graphic)):ToTable()) do
+			slot8.SetAllDirty(slot8)
+		end
+
+		return false
+	end
+
+	return true
+end
 
 PaintingShiftTransform = function(slot0, slot1, slot2)
 	slot3 = slot0.parent:GetComponent(typeof(RectTransform))
@@ -397,28 +267,6 @@ PaintingShiftTransform = function(slot0, slot1, slot2)
 	end
 
 	slot3.localEulerAngles = Vector3(0, 0, 0)
-end
-
-retPaintingPrefab = function(slot0, slot1, slot2)
-	if slot0 and slot1 then
-		if findTF(slot0, "fitter") and slot3.childCount > 0 and not IsNil(slot3.GetChild(slot3, 0)) then
-			if not IsNil(findTF(slot4, "Touch")) then
-				eachChild(slot5, function (slot0)
-					if not IsNil(slot0.GetComponent(slot0, typeof(Button))) then
-						removeOnButton(slot0)
-					end
-				end)
-			end
-
-			if not slot2 then
-				PoolMgr.GetInstance():ReturnPainting(string.gsub(slot4.name, "%(Clone%)", ""), slot4.gameObject)
-			else
-				PoolMgr.GetInstance():ReturnPaintingWithPrefix(string.gsub(slot4.name, "%(Clone%)", ""), slot4.gameObject, slot2)
-			end
-		end
-
-		uv0[slot0] = nil
-	end
 end
 
 checkPaintingPrefab = function(slot0, slot1, slot2, slot3, slot4)
@@ -437,202 +285,25 @@ checkPaintingPrefab = function(slot0, slot1, slot2, slot3, slot4)
 		slot1 = slot1 .. "_n"
 	end
 
-	return slot5, slot1, slot8
+	return slot5, slot1, slot8, slot7
 end
 
-onLoadedPaintingPrefab = function(slot0)
-	slot1 = slot0.paintingTF
-	slot3 = slot0.defaultPaintingName
+onLoadedPaintingPrefab = function(slot0, slot1, slot2)
+	setParent(slot0, slot1, false)
 
-	setParent(slot1, slot0.fitterTF, false)
+	if not IsNil(findTF(slot0, "Touch")) then
+		setActive(slot3, false)
+	end
 
-	if not IsNil(findTF(slot1, "Touch")) then
+	if not IsNil(findTF(slot0, "Drag")) then
 		setActive(slot4, false)
 	end
 
-	if not IsNil(findTF(slot1, "hx")) then
+	if not IsNil(findTF(slot0, "hx")) then
 		setActive(slot5, HXSet.isHx())
 	end
 
-	ShipExpressionHelper.SetExpression(slot2.GetChild(slot2, 0), slot3)
-end
-
-onLoadedPaintingPrefabAsync = function(slot0)
-	slot1 = slot0.paintingTF
-	slot2 = slot0.fitterTF
-	slot4 = slot0.paintingName
-	slot5 = slot0.defaultPaintingName
-	slot6 = slot0.callback
-
-	if IsNil(slot0.objectOrTransform) or uv0[slot3] ~= slot4 then
-		PoolMgr.GetInstance():ReturnPainting(slot4, slot1)
-
-		return
-	else
-		setParent(slot1, slot2, false)
-
-		uv0[slot3] = nil
-
-		ShipExpressionHelper.SetExpression(slot1, slot5)
-	end
-
-	if not IsNil(findTF(slot1, "Touch")) then
-		setActive(slot7, false)
-	end
-
-	if not IsNil(findTF(slot1, "hx")) then
-		setActive(slot8, HXSet.isHx())
-	end
-
-	if slot6 then
-		slot6()
-	end
-end
-
-setCommanderPaintingPrefab = function(slot0, slot1, slot2, slot3)
-	slot4, slot5, slot6 = checkPaintingPrefab(slot0, slot1, slot2, slot3)
-	slot7 = PoolMgr.GetInstance()
-
-	slot7:GetPaintingWithPrefix(slot5, false, function (slot0)
-		onLoadedPaintingPrefab({
-			paintingTF = slot0,
-			fitterTF = uv0,
-			defaultPaintingName = uv1
-		})
-	end, "commanderpainting/")
-end
-
-setCommanderPaintingPrefabAsync = function(slot0, slot1, slot2, slot3, slot4)
-	slot5, slot6, slot7 = checkPaintingPrefab(slot0, slot1, slot2, slot4)
-	uv0[slot0] = slot6
-	slot8 = PoolMgr.GetInstance()
-
-	slot8:GetPaintingWithPrefix(slot6, true, function (slot0)
-		onLoadedPaintingPrefabAsync({
-			paintingTF = slot0,
-			fitterTF = uv0,
-			objectOrTransform = uv1,
-			paintingName = uv2,
-			defaultPaintingName = uv3,
-			callback = uv4
-		})
-	end, "commanderpainting/")
-end
-
-retCommanderPaintingPrefab = function(slot0, slot1)
-	retPaintingPrefab(slot0, slot1, "commanderpainting/")
-end
-
-setMetaPaintingPrefab = function(slot0, slot1, slot2, slot3)
-	slot4, slot5, slot6 = checkPaintingPrefab(slot0, slot1, slot2, slot3)
-	slot7 = PoolMgr.GetInstance()
-
-	slot7:GetPaintingWithPrefix(slot5, false, function (slot0)
-		onLoadedPaintingPrefab({
-			paintingTF = slot0,
-			fitterTF = uv0,
-			defaultPaintingName = uv1
-		})
-	end, "metapainting/")
-end
-
-setMetaPaintingPrefabAsync = function(slot0, slot1, slot2, slot3, slot4)
-	slot5, slot6, slot7 = checkPaintingPrefab(slot0, slot1, slot2, slot4)
-	uv0[slot0] = slot6
-	slot8 = PoolMgr.GetInstance()
-
-	slot8:GetPaintingWithPrefix(slot6, true, function (slot0)
-		onLoadedPaintingPrefabAsync({
-			paintingTF = slot0,
-			fitterTF = uv0,
-			objectOrTransform = uv1,
-			paintingName = uv2,
-			defaultPaintingName = uv3,
-			callback = uv4
-		})
-	end, "metapainting/")
-end
-
-retMetaPaintingPrefab = function(slot0, slot1)
-	retPaintingPrefab(slot0, slot1, "metapainting/")
-end
-
-setGuildPaintingPrefab = function(slot0, slot1, slot2, slot3)
-	slot4, slot5, slot6 = checkPaintingPrefab(slot0, slot1, slot2, slot3)
-	slot7 = PoolMgr.GetInstance()
-
-	slot7:GetPaintingWithPrefix(slot5, false, function (slot0)
-		onLoadedPaintingPrefab({
-			paintingTF = slot0,
-			fitterTF = uv0,
-			defaultPaintingName = uv1
-		})
-	end, "guildpainting/")
-end
-
-setGuildPaintingPrefabAsync = function(slot0, slot1, slot2, slot3, slot4)
-	slot5, slot6, slot7 = checkPaintingPrefab(slot0, slot1, slot2, slot4)
-	uv0[slot0] = slot6
-	slot8 = PoolMgr.GetInstance()
-
-	slot8:GetPaintingWithPrefix(slot6, true, function (slot0)
-		onLoadedPaintingPrefabAsync({
-			paintingTF = slot0,
-			fitterTF = uv0,
-			objectOrTransform = uv1,
-			paintingName = uv2,
-			defaultPaintingName = uv3,
-			callback = uv4
-		})
-	end, "guildpainting/")
-end
-
-retGuildPaintingPrefab = function(slot0, slot1)
-	retPaintingPrefab(slot0, slot1, "guildpainting/")
-end
-
-setShopPaintingPrefab = function(slot0, slot1, slot2, slot3)
-	slot4, slot5, slot6 = checkPaintingPrefab(slot0, slot1, slot2, slot3)
-	slot7 = PoolMgr.GetInstance()
-
-	slot7:GetPaintingWithPrefix(slot5, false, function (slot0)
-		slot1 = {
-			paintingTF = slot0,
-			fitterTF = uv0,
-			defaultPaintingName = uv1
-		}
-
-		if not IsNil(findTF(slot0, "exchange_hx_ch" .. pg.SdkMgr.GetInstance():GetChannelUIDIncludeHarmony())) then
-			setActive(slot3, HXSet.isHx())
-		end
-
-		onLoadedPaintingPrefab(slot1)
-	end, "shoppainting/")
-end
-
-retShopPaintingPrefab = function(slot0, slot1)
-	retPaintingPrefab(slot0, slot1, "shoppainting/")
-end
-
-setBuildPaintingPrefabAsync = function(slot0, slot1, slot2, slot3, slot4)
-	slot5, slot6, slot7 = checkPaintingPrefab(slot0, slot1, slot2, slot4)
-	uv0[slot0] = slot6
-	slot8 = PoolMgr.GetInstance()
-
-	slot8:GetPaintingWithPrefix(slot6, true, function (slot0)
-		onLoadedPaintingPrefabAsync({
-			paintingTF = slot0,
-			fitterTF = uv0,
-			objectOrTransform = uv1,
-			paintingName = uv2,
-			defaultPaintingName = uv3,
-			callback = uv4
-		})
-	end, "buildpainting/")
-end
-
-retBuildPaintingPrefab = function(slot0, slot1)
-	retPaintingPrefab(slot0, slot1, "buildpainting/")
+	ShipExpressionHelper.SetExpression(slot0, slot2)
 end
 
 setColorCount = function(slot0, slot1, slot2)
@@ -947,7 +618,7 @@ setIconColorful = function(slot0, slot1, slot2, slot3)
 		if slot4:Find(slot11 .. "(Clone)") then
 			setActive(slot13, slot12)
 		elseif slot12 then
-			LoadAndInstantiateAsync("ui", string.lower(slot11), function (slot0)
+			LoadAnyAsync("ui/" .. slot11, "", typeof(GameObject), function (slot0)
 				if IsNil(uv0) or uv1:Find(uv2 .. "(Clone)") then
 					Object.Destroy(slot0)
 				else
@@ -1323,7 +994,7 @@ updateShip = function(slot0, slot1, slot2)
 
 	if findTF(slot0, "ship_type") then
 		setActive(slot12, true)
-		setImageSprite(slot12, GetSpriteFromAtlas("shiptype", shipType2print(slot1.getShipType(slot1))))
+		setImageSprite(slot12, LoadSprite("shiptype", shipType2print(slot1.getShipType(slot1))))
 	end
 
 	if not IsNil(slot7.Find(slot7, "npc")) then
@@ -1437,44 +1108,6 @@ updateDorm3dIcon = function(slot0, slot1)
 	GetImageSpriteFromAtlasAsync(slot1.getIcon(slot1), "", slot0.Find(slot0, "icon"))
 	setText(slot0.Find(slot0, "count/Text"), "x" .. slot1.count)
 	setText(slot0.Find(slot0, "name/Text"), slot1.getName(slot1))
-end
-
-setLoveLetterMedal = function(slot0, slot1, slot2)
-	slot3 = nil
-
-	seriesAsync({
-		function (slot0)
-			slot2 = uv0
-
-			GetPrefabFromAtlasAsync(slot2:GetPrefabName(), uv1, function (slot0)
-				uv0 = slot0.transform
-
-				eachChild(uv1, function (slot0, slot1)
-					if slot0.name ~= uv0.name then
-						returnLoveLetterMedal(slot0)
-					end
-				end)
-				uv2()
-			end)
-		end
-	}, function ()
-		GetImageSpriteFromAtlasAsync("SquareIcon/" .. uv0:GetPainting(), "", uv1:Find("mask/icon"))
-		setText(uv1:Find("front/mark/Text"), uv0:GetDisplayLevelMark())
-		setActive(uv1:Find("pick_up"), uv2 and uv2.showPickUp)
-		setActive(uv1:Find("front/mark"), true)
-
-		if uv2 and uv2.hideMark then
-			setActive(uv1:Find("front/mark"), false)
-		end
-	end)
-end
-
-returnLoveLetterMedal = function(slot0)
-	if IsNil(slot0) then
-		return
-	end
-
-	pg.PoolMgr.GetInstance():ReturnPrefab("lovelettermedal/" .. string.lower(string.gsub(slot0.name, "%(Clone%)", "")), "", slot0.gameObject)
 end
 
 slot9 = nil
@@ -1990,7 +1623,7 @@ updateSkill = function(slot0, slot1, slot2, slot3)
 		setActive(slot4, true)
 		setActive(slot6, false)
 		setActive(slot5, not slot2)
-		LoadImageSpriteAsync("skillicon/" .. slot1.icon, findTF(slot4, "icon"))
+		LoadImageSpriteAsync("skillicon/" .. slot1.icon, "", findTF(slot4, "icon"))
 		setText(findTF(slot4, "name"), shortenString(getSkillName(slot1.id), slot3 or 8))
 		setText(findTF(slot4, "level"), "LEVEL: " .. (slot2 and slot2.level or "??"))
 		setTextColor(slot8, uv0[slot1.color or "blue"])
@@ -2892,7 +2525,7 @@ setRectShipCardFrame = function(slot0, slot1, slot2)
 	slot0.anchorMin = Vector2.zero
 	slot0.anchorMax = Vector2.one
 
-	setImageSprite(slot0, GetSpriteFromAtlas("shipframeb", "b" .. (slot2 or slot1)))
+	setImageSprite(slot0, LoadSprite("shipframeb", "b" .. (slot2 or slot1)))
 
 	if pg.frame_resource["b" .. (slot2 or slot1)] then
 		slot4 = slot4.param
@@ -2915,7 +2548,7 @@ setFrameEffect = function(slot0, slot1)
 		end)
 
 		if not false then
-			LoadAndInstantiateAsync("effect", slot1, function (slot0)
+			LoadAnyAsync("effect/" .. slot1, "", typeof(GameObject), function (slot0)
 				if IsNil(uv0) or findTF(uv0, uv1) then
 					Object.Destroy(slot0)
 				else
@@ -2935,11 +2568,9 @@ setProposeMarkIcon = function(slot0, slot1)
 	if slot0:Find("proposeShipCard(Clone)") then
 		setActive(slot2, slot3)
 	elseif slot3 then
-		slot4 = pg.PoolMgr.GetInstance()
-
-		slot4:GetUI("proposeShipCard", true, function (slot0)
+		LoadAnyAsync("ui/proposeShipCard", "", typeof(GameObject), function (slot0)
 			if IsNil(uv0) or uv0:Find("proposeShipCard(Clone)") then
-				pg.PoolMgr.GetInstance():ReturnUI("proposeShipCard", slot0)
+				Destroy(slot0)
 			else
 				setParent(slot0, uv0, false)
 			end
@@ -3863,7 +3494,7 @@ setIntimacyIcon = function(slot0, slot1, slot2)
 
 				slot0()
 			else
-				LoadAndInstantiateAsync("template", "intimacytpl", function (slot0)
+				LoadAnyAsync("template/intimacytpl", "", typeof(GameObject), function (slot0)
 					if uv0.childCount == 0 then
 						uv1 = tf(slot0)
 
@@ -3881,7 +3512,7 @@ setIntimacyIcon = function(slot0, slot1, slot2)
 
 			if uv1 then
 				if not uv0:Find(uv1 .. "(Clone)") then
-					LoadAndInstantiateAsync("ui", uv1, function (slot0)
+					LoadAnyAsync("ui/" .. uv1, "", typeof(GameObject), function (slot0)
 						setParent(slot0, uv0)
 						setActive(slot0, true)
 					end)
@@ -3889,7 +3520,7 @@ setIntimacyIcon = function(slot0, slot1, slot2)
 					setActive(slot1, true)
 				end
 			elseif uv2 then
-				setImageSprite(uv0, GetSpriteFromAtlas("energy", uv2), true)
+				setImageSprite(uv0, LoadSprite("energy", uv2), true)
 			else
 				assert(false, "param error")
 			end
@@ -4412,22 +4043,6 @@ Damp = function(slot0, slot1, slot2)
 	return slot0 * (1 - Mathf.Exp(-4.605170186 * slot2 / slot1))
 end
 
-checkCullResume = function(slot0, slot1)
-	if slot1 or not ReflectionHelp.RefCallMethodEx(typeof("UnityEngine.CanvasRenderer"), "GetMaterial", GetComponent(slot0, "CanvasRenderer"), {
-		typeof("System.Int32")
-	}, {
-		0
-	}) then
-		for slot6, slot7 in ipairs(slot0:GetComponentsInChildren(typeof(uv0.UI.Graphic)):ToTable()) do
-			slot7.SetVerticesDirty(slot7)
-		end
-
-		return false
-	end
-
-	return true
-end
-
 parseEquipCode = function(slot0)
 	slot1 = {}
 
@@ -4492,7 +4107,7 @@ end
 
 checkABExist = function(slot0)
 	if EDITOR_TOOL then
-		return ResourceMgr.Inst:AssetExist(slot0)
+		return AssetBundleHelper.BundleExist(slot0)
 	else
 		return PathMgr.FileExists(PathMgr.getAssetBundle(slot0))
 	end
