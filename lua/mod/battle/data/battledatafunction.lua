@@ -329,6 +329,12 @@ slot3.GetResFromSkill = function(slot0, slot1, slot2, slot3)
 				table.insert(uv1, "UI/combatgridmanskillfloat")
 			end
 
+			if slot5.type == uv0.Battle.BattleSkillFloatSpecial.__name then
+				assert(type(slot5.arg_list.prefabName) == "string" and slot6 ~= "", "BattleSkillFloatSpecial requires arg_list.prefabName")
+				table.insert(uv1, uv0.Battle.BattleResourceManager.GetUIPath("CombatSkillFloatSpecial"))
+				table.insert(uv1, uv0.Battle.BattleResourceManager.GetUIPath(slot6))
+			end
+
 			if slot5.type == uv0.Battle.BattleSkillFusion.__name then
 				slot6 = slot5.arg_list
 

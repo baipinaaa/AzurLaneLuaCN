@@ -385,6 +385,21 @@ slot4.InstGridmanSkillUI = function(slot0)
 	return slot2
 end
 
+slot4.InstSkillFloatSpecialUI = function(slot0, slot1)
+	if not slot0._allPool[uv0.GetUIPath(slot1)] then
+		slot4 = slot0._resCacheList[slot2]
+
+		assert(slot4, "特殊技能弹条资源未预加载：" .. slot2)
+
+		slot0._allPool[slot2] = pg.Pool.New(slot0._poolRoot.transform, slot4, 1, 20, false, false):InitSize()
+	end
+
+	slot4 = slot3:GetObject()
+	slot0._ob2Pool[slot4] = slot3
+
+	return slot4
+end
+
 slot4.InstReisalinAPUI = function(slot0)
 	slot1 = slot0._allPool["UI/combatreisalinapui"]
 	slot2 = slot1:GetObject()
@@ -744,6 +759,8 @@ slot4.InitPool = function(slot0, slot1, slot2)
 	elseif slot1 == "UI/CardTowerCardCombat" then
 		slot0._allPool[slot1] = pg.Pool.New(slot4, slot2, 7, 20, false, false):InitSize()
 	elseif slot1 == "UI/combatgridmanskillfloat" then
+		slot0._allPool[slot1] = pg.Pool.New(slot4, slot2, 1, 20, false, false):InitSize()
+	elseif slot1 == "UI/CombatSkillFloatSpecial" then
 		slot0._allPool[slot1] = pg.Pool.New(slot4, slot2, 1, 20, false, false):InitSize()
 	elseif slot1 == "UI/combatreisalinapui" then
 		slot0._allPool[slot1] = pg.Pool.New(slot4, slot2, 1, 20, false, false):InitSize()

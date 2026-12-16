@@ -183,6 +183,44 @@ GetImageSpriteFromAtlasAsync = function(slot0, slot1, slot2, slot3)
 	end)
 end
 
+slot2 = setmetatable({}, {
+	__mode = "k"
+})
+
+UpdateNpcTag = function(slot0, slot1, slot2, slot3)
+	if IsNil(slot0) then
+		return
+	end
+
+	slot4 = tobool(slot1 and slot1:isActivityNpc()) and slot2 ~= false
+
+	setActive(slot0, slot4)
+
+	if not slot4 then
+		return
+	end
+
+	if IsNil(slot0.GetComponent(slot0, typeof(Image))) then
+		return
+	end
+
+	if not uv0[slot5] then
+		uv0[slot5] = {
+			sprite = slot5.sprite,
+			size = slot5.rectTransform.sizeDelta
+		}
+	end
+
+	if slot1:getGroupId() == pg.gameset.special_npc_flag.key_value then
+		GetImageSpriteFromAtlasAsync("ui/CommonUI_atlas", slot3 or "npc_tag", slot0, true)
+	else
+		uv1[slot5] = nil
+		slot5.enabled = true
+		slot5.sprite = slot6.sprite
+		slot5.rectTransform.sizeDelta = slot6.size
+	end
+end
+
 SetAction = function(slot0, slot1, slot2)
 	slot3 = GetComponent(slot0, "SkeletonAnimation").AnimationState
 
@@ -231,8 +269,8 @@ setPaintingImg = function(slot0, slot1)
 	resetAspectRatio(slot0)
 end
 
-slot2 = {}
-slot3 = {
+slot3 = {}
+slot4 = {
 	pifu = "skin_card_shift",
 	biandui = "formation_shift"
 }
@@ -481,7 +519,7 @@ getBounds = function(slot0)
 	return slot2
 end
 
-slot4 = function(slot0, slot1)
+slot5 = function(slot0, slot1)
 	slot0.localScale = Vector3.one
 	slot0.anchorMin = Vector2.zero
 	slot0.anchorMax = Vector2.one
@@ -489,7 +527,7 @@ slot4 = function(slot0, slot1)
 	slot0.offsetMax = Vector2(-slot1[3], -slot1[4])
 end
 
-slot5 = {
+slot6 = {
 	frame4_0 = {
 		-8,
 		-8.5,
@@ -563,7 +601,7 @@ slot5 = {
 		-16.5
 	}
 }
-slot6 = {
+slot7 = {
 	["IconColorful(Clone)"] = 1,
 	["Item_duang5(Clone)"] = 99,
 	specialFrame = 2
@@ -595,7 +633,7 @@ setFrame = function(slot0, slot1, slot2)
 	end
 end
 
-slot7 = setmetatable({}, {
+slot8 = setmetatable({}, {
 	__mode = "k"
 })
 
@@ -667,7 +705,7 @@ setIconStars = function(slot0, slot1, slot2)
 	setActive(slot4, true)
 end
 
-slot8 = function(slot0, slot1)
+slot9 = function(slot0, slot1)
 	if not IsNil(findTF(slot0, "icon_bg/slv")) then
 		setActive(slot2, slot1 > 0)
 		setText(findTF(slot2, "Text"), slot1)
@@ -1110,7 +1148,7 @@ updateDorm3dIcon = function(slot0, slot1)
 	setText(slot0.Find(slot0, "name/Text"), slot1.getName(slot1))
 end
 
-slot9 = nil
+slot10 = nil
 
 findCullAndClipWorldRect = function(slot0)
 	if #slot0 == 0 then
@@ -1608,7 +1646,7 @@ clearDrop = function(slot0)
 	end
 end
 
-slot10 = {
+slot11 = {
 	red = Color.New(1, 0.25, 0.25),
 	blue = Color.New(0.11, 0.55, 0.64),
 	yellow = Color.New(0.92, 0.52, 0)
@@ -1634,7 +1672,7 @@ updateSkill = function(slot0, slot1, slot2, slot3)
 	end
 end
 
-slot11 = true
+slot12 = true
 
 onBackButton = function(slot0, slot1, slot2, slot3)
 	slot4 = GetOrAddComponent(slot1, "UILongPressTrigger")
@@ -1973,7 +2011,7 @@ floatAni = function(slot0, slot1, slot2, slot3)
 	return LeanTween.moveY(rtf(slot0), slot0.localPosition.y + slot1, slot2):setLoopPingPong(slot3 or 0)
 end
 
-slot12 = tostring
+slot13 = tostring
 
 tostring = function(slot0)
 	if slot0 == nil then
@@ -2070,12 +2108,12 @@ wordLegalMatch = function(slot0, slot1, slot2, slot3, slot4)
 	end
 end
 
-slot13 = string.byte("a")
-slot14 = string.byte("z")
-slot15 = string.byte("A")
-slot16 = string.byte("Z")
+slot14 = string.byte("a")
+slot15 = string.byte("z")
+slot16 = string.byte("A")
+slot17 = string.byte("Z")
 
-slot17 = function(slot0)
+slot18 = function(slot0)
 	if not slot0 then
 		return slot0
 	end
@@ -2402,7 +2440,7 @@ comma_value = function(slot0)
 	return slot1
 end
 
-slot18 = 0.2
+slot19 = 0.2
 
 SwitchPanel = function(slot0, slot1, slot2, slot3, slot4, slot5)
 	slot3 = defaultValue(slot3, uv0)
@@ -3058,9 +3096,127 @@ setScrollTextWithSize = function(slot0, slot1, slot2, slot3)
 	end
 end
 
-slot19, slot20, slot21, slot22 = nil
+slot20, slot21, slot22, slot23, slot24, slot25 = nil
 
-slot19 = function(slot0, slot1, slot2)
+slot26 = function(slot0, slot1)
+	slot7 = slot0:Find("__font_runs")
+	slot8 = pg.FontMgr.CheckTextFontHaveHan(slot0:GetComponent(typeof(Text)).font, slot1 and tostring(slot1) or "") and slot5.GetDefaultFont() or nil
+
+	if not slot6 or not slot8 or IsNil(slot8) then
+		if slot7 then
+			setActive(slot7, false)
+
+			slot0.GetComponent(slot0, typeof(LayoutElement)).enabled = false
+		end
+
+		slot2.enabled = true
+		slot2.text = slot3
+
+		return
+	end
+
+	if not uv0 then
+		uv0 = ReflectionHelp.RefGetField(typeof("UnityEngine.HorizontalWrapMode"), "Overflow")
+		uv1 = ReflectionHelp.RefGetField(typeof("UnityEngine.VerticalWrapMode"), "Overflow")
+	end
+
+	slot9 = slot0.gameObject.layer
+
+	slot10 = function(slot0, slot1)
+		slot2 = GameObject.New(slot0)
+		slot2.layer = uv0
+		slot3 = GetOrAddComponent(slot2, typeof(RectTransform))
+
+		setParent(slot3, slot1)
+
+		return slot3, slot2
+	end
+
+	slot11 = nil
+
+	if not slot7 then
+		slot7 = slot10("__font_runs", slot0)
+		slot7.anchorMin = Vector2.zero
+		slot7.anchorMax = Vector2.one
+		slot7.offsetMin = Vector2.zero
+		slot7.offsetMax = Vector2.zero
+		slot11 = GetOrAddComponent(slot0, typeof(LayoutElement))
+	else
+		slot11 = slot0.GetComponent(slot0, typeof(LayoutElement))
+	end
+
+	setActive(slot7, true)
+
+	slot2.text = slot3
+	slot2.enabled = false
+	slot12 = slot2.fontSize
+	slot13 = slot2.fontStyle
+	slot14 = slot2.color
+	slot15 = slot2.lineSpacing
+	slot17 = slot2.maskable
+	slot18 = nil
+	slot19 = #((not string.find(slot3, "[\r\n]") or {
+		{
+			useHanFont = true,
+			text = slot3
+		}
+	}) and slot5.SplitTextFontRuns(slot3, slot2.supportRichText)) == 1 and slot2.alignment or TextAnchor.MiddleLeft
+
+	slot20 = function(slot0, slot1)
+		slot4 = nil
+
+		if not uv0:Find("run_" .. slot0) then
+			slot5 = nil
+			slot3, slot7 = uv1(slot2, uv0)
+			slot4 = slot7:AddComponent(typeof(Text))
+			slot6 = Vector2.New(0, 0.5)
+			slot3.anchorMin = slot6
+			slot3.anchorMax = slot6
+			slot3.pivot = slot6
+			slot4.horizontalOverflow = uv2
+			slot4.verticalOverflow = uv3
+			slot4.raycastTarget = false
+		else
+			slot4 = slot3:GetComponent(typeof(Text))
+		end
+
+		setActive(slot3, true)
+
+		slot4.font = slot1.useHanFont and uv4 or uv5
+		slot4.fontSize = uv6
+		slot4.fontStyle = uv7
+		slot4.color = uv8
+		slot4.lineSpacing = uv9
+		slot4.supportRichText = uv10
+		slot4.alignment = uv11
+		slot4.maskable = uv12
+		slot4.text = slot1.text
+
+		return slot3, math.ceil(slot4.preferredWidth), math.ceil(slot4.preferredHeight)
+	end
+
+	slot21 = 0
+	slot22 = 0
+
+	for slot26, slot27 in ipairs(slot18) do
+		slot28, slot29, slot30 = slot20(slot26, slot27)
+		slot28.sizeDelta = Vector2.New(slot29, slot30)
+		slot28.anchoredPosition = Vector2.New(slot21, 0)
+		slot21 = slot21 + slot29
+		slot22 = math.max(slot22, slot30)
+	end
+
+	for slot26 = #slot18, slot7.childCount - 1 do
+		setActive(slot7.GetChild(slot7, slot26), false)
+	end
+
+	slot11.enabled = true
+	slot11.preferredWidth = slot21
+	slot11.preferredHeight = slot22
+	slot0.sizeDelta = Vector2.New(slot21, slot22)
+end
+
+slot20 = function(slot0, slot1, slot2)
 	slot3 = slot0.Find(slot0, "base")
 	slot4, slot5, slot6 = Equipment.GetInfoTrans(slot1, slot2)
 
@@ -3076,11 +3232,10 @@ slot19 = function(slot0, slot1, slot2)
 	setText(slot3.Find(slot3, "name"), slot4)
 
 	if slot6 then
-		setText(slot3.Find(slot3, "value"), slot5 .. ("<color=#afff72>(+" .. ys.Battle.BattleConst.UltimateBonus.AuxBoostValue * 100 .. "%)</color>"))
-	else
-		setText(slot3.Find(slot3, "value"), slot5)
+		slot5 = slot5 .. ("<color=#afff72>(+" .. ys.Battle.BattleConst.UltimateBonus.AuxBoostValue * 100 .. "%)</color>")
 	end
 
+	uv0(slot3:Find("value"), slot5)
 	setActive(slot3:Find("value/up"), slot1.compare and slot1.compare > 0)
 	setActive(slot3:Find("value/down"), slot1.compare and slot1.compare < 0)
 	triggerToggle(slot3, slot1.lock_open)
@@ -3095,7 +3250,7 @@ slot19 = function(slot0, slot1, slot2)
 	end
 end
 
-slot20 = function(slot0, slot1, slot2, slot3)
+slot21 = function(slot0, slot1, slot2, slot3)
 	uv0(slot0, slot2, slot3)
 
 	if not slot2.sub or #slot2.sub == 0 then
@@ -3105,12 +3260,12 @@ slot20 = function(slot0, slot1, slot2, slot3)
 	uv1(slot0.Find(slot0, "subs"), slot1, slot2.sub, slot3)
 end
 
-slot21 = function(slot0, slot1, slot2, slot3)
+slot22 = function(slot0, slot1, slot2, slot3)
 	removeAllChildren(slot0)
 	uv0(slot0, slot1, slot2, slot3)
 end
 
-slot22 = function(slot0, slot1, slot2, slot3)
+slot23 = function(slot0, slot1, slot2, slot3)
 	for slot7, slot8 in ipairs(slot2) do
 		uv0(cloneTplTo(slot1, slot0), slot1, slot8, slot3)
 	end
@@ -3386,7 +3541,7 @@ DropResultIntegration = function(slot0)
 	}))
 end
 
-slot23 = function()
+slot27 = function()
 	slot0 = {}
 	slot1 = pg.TimeMgr.GetInstance():GetServerTime()
 
@@ -3528,7 +3683,7 @@ setIntimacyIcon = function(slot0, slot1, slot2)
 	})
 end
 
-slot24 = nil
+slot28 = nil
 
 nowWorld = function()
 	uv0 = uv0 or getProxy(WorldProxy)
@@ -3563,7 +3718,7 @@ parseTimeConfig = function(slot0)
 	end
 end
 
-slot25 = {
+slot29 = {
 	__add = function (slot0, slot1)
 		return NewPos(slot0.x + slot1.x, slot0.y + slot1.y)
 	end,
@@ -3608,7 +3763,7 @@ NewPos = function(slot0, slot1)
 	return slot2
 end
 
-slot26 = nil
+slot30 = nil
 
 Timekeeping = function()
 	warning(Time.realtimeSinceStartup - (uv0 or Time.realtimeSinceStartup), Time.realtimeSinceStartup)
@@ -3890,7 +4045,7 @@ CheckShipExpOverflow = function(slot0)
 	return true
 end
 
-slot27 = {
+slot31 = {
 	[17.0] = "item_type17_tip2",
 	tech = "techpackage_item_use_confirm",
 	[16.0] = "item_type16_tip2",
