@@ -9,9 +9,13 @@ slot0.GetLoader = function(slot0)
 end
 
 slot0.getResource = function(slot0)
-	return table.insertto({
-		CgSkin.GetCgPrint(slot0.contextData.cg_list)
-	}, uv0.super.getResource(slot0))
+	slot2 = {
+		"ui/getrole"
+	}
+
+	table.insertto(slot2, CgSkin.GetCgPrint(slot0.contextData.cg_list))
+
+	return table.insertto(slot2, uv0.super.getResource(slot0))
 end
 
 slot0.preload = function(slot0, slot1)

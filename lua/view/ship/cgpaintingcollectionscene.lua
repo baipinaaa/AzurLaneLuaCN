@@ -6,7 +6,16 @@ slot0.getUIName = function(slot0)
 end
 
 slot0.getResource = function(slot0)
-	return table.insertto({}, uv0.super.getResource(slot0))
+	slot1 = {}
+
+	for slot6, slot7 in ipairs(CgSkin.GetCgConfigList()) do
+		table.insert(slot1, "cgpaintingicon/" .. slot7.prefab)
+		table.insert(slot1, "cgpaintingvitaeicon/" .. slot7.prefab)
+	end
+
+	table.insertto(slot1, uv0.super.getResource(slot0))
+
+	return slot1
 end
 
 slot0.init = function(slot0)

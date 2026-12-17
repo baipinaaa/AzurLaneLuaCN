@@ -1380,14 +1380,17 @@ slot0.ClearMeshPainting = function(slot0, slot1)
 		end
 	end
 
-	if slot1 then
+	if slot1 and slot0._paintingManager then
 		slot3 = slot0._paintingManager
 
 		slot3:SetPaintingFadeOut(function ()
 			uv0()
 		end)
 	else
-		slot0._paintingManager:SetPaintingAlpha(0)
+		if slot0._paintingManager then
+			slot0._paintingManager:SetPaintingAlpha(0)
+		end
+
 		slot2()
 	end
 end
@@ -2659,6 +2662,8 @@ slot0.willExit = function(slot0)
 
 	if slot0._paintingManager then
 		slot0._paintingManager:Dispose()
+
+		slot0._paintingManager = nil
 	end
 
 	if slot0.interactionPreview then

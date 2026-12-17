@@ -30,14 +30,13 @@ end
 slot0.GetResource = function(slot0)
 	slot1 = {}
 
-	if tonumber(slot0:getCgConfig("tag")) == 1 then
-		table.insert(slot1, "painting/" .. slot0:getCgConfig("painting"))
-	elseif slot2 == 2 then
+	if tonumber(slot0:getCgConfig("tag")) == 2 then
 		table.insert(slot1, "spinepainting/" .. slot0:getCgConfig("painting"))
 	elseif slot2 == 3 then
 		table.insert(slot1, "live2d/" .. slot0:getCgConfig("painting"))
 	end
 
+	table.insert(slot1, "painting/" .. slot0:getCgConfig("painting"))
 	table.insert(slot1, "cgpaintingshopicon/" .. slot0:getCgConfig("prefab"))
 
 	return slot1

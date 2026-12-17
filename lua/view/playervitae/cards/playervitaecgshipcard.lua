@@ -24,10 +24,14 @@ slot0.Flush = function(slot0)
 	slot0.ship = slot2
 	slot6 = slot0.ship
 
-	LoadSpriteAsync("cgpaintingvitaeicon/" .. slot6:getPrefab(), "", function (slot0)
-		if not IsNil(uv0.paintingTr) then
-			uv0.paintingTr:GetComponent("Image").sprite = slot0
-		end
+	SplitPackConst.DownloadByLuaArr({
+		"cgpaintingvitaeicon/" .. string.lower(slot6:getPrefab())
+	}, function ()
+		LoadSpriteAsync(uv0, "", function (slot0)
+			if not IsNil(uv0.paintingTr) then
+				uv0.paintingTr:GetComponent("Image").sprite = slot0
+			end
+		end)
 	end)
 end
 
