@@ -25,12 +25,22 @@ pg.dorm3d_resource.all = {
 	207071,
 	207072,
 	207073,
-	207074
+	207074,
+	107101,
+	107102,
+	107103,
+	107104
 }
 pg.dorm3d_resource.get_id_list_by_ship_group = {
 	[10517] = {
 		105171,
 		105173
+	},
+	[10710] = {
+		107101,
+		107102,
+		107103,
+		107104
 	},
 	[19903] = {
 		199031,
@@ -751,14 +761,13 @@ pg.base.dorm3d_resource = {}
 	pg.base.dorm3d_resource[207074] = {
 		ship_group = 20707,
 		name = "怨仇赛车服",
-		hidden_part = "",
+		type = 2,
 		remarks = "",
 		stocking_pos = "",
 		stocking_geo_path = "",
 		shop_id = 0,
-		type = 2,
-		unlock_text = "在维修区工作站中购买角色皮肤",
 		origin_model = "pre_char_yuanchou_racing_mod",
+		unlock_text = "在维修区工作站中购买角色皮肤",
 		animator = "",
 		switch_anim = "",
 		head_Icon = "dorm3Dchar/yuanchou",
@@ -775,11 +784,140 @@ pg.base.dorm3d_resource = {}
 			26,
 			20707
 		},
+		hidden_part = {},
 		hx_material = {
 			{
 				"dorm3d/character/yuanchou_db/res/yuanchou_racing",
 				"assets/dorm3d/character/yuanchou_db/res/yuanchou_racing/material_hx/body_yuanchou.mat"
 			}
 		}
+	}
+	pg.base.dorm3d_resource[107101] = {
+		ship_group = 10710,
+		name = "约克城常服",
+		type = 1,
+		remarks = "",
+		stocking_pos = "",
+		stocking_geo_path = "",
+		shop_id = 0,
+		unlock = "",
+		unlock_text = "",
+		origin_model = "pre_char_yuekecheng2_mod",
+		animator = "",
+		switch_anim = "talk_01-start",
+		head_Icon = "dorm3Dchar/yuekecheng2",
+		hx_component = "",
+		is_show_change_skin = 1,
+		picture = "regular",
+		wear_anim = "",
+		model_id = "yuekecheng2_noshoes",
+		id = 107101,
+		hidden_part_apply_in_timeline = 0,
+		tags = {},
+		hidden_part = {},
+		hx_material = {
+			{
+				"dorm3d/character/yuekecheng2_db/res/yuekecheng2_noshoes",
+				"assets/dorm3d/character/yuekecheng2_db/res/yuekecheng2_noshoes/material_hx/cloth_back_yuekecheng2.mat"
+			},
+			{
+				"dorm3d/character/yuekecheng2_db/res/yuekecheng2_noshoes",
+				"assets/dorm3d/character/yuekecheng2_db/res/yuekecheng2_noshoes/material_hx/cloth_opacity_yuekecheng2.mat"
+			},
+			{
+				"dorm3d/character/yuekecheng2_db/res/yuekecheng2_noshoes",
+				"assets/dorm3d/character/yuekecheng2_db/res/yuekecheng2_noshoes/material_hx/cloth_yuekecheng2.mat"
+			}
+		}
+	}
+	pg.base.dorm3d_resource[107102] = {
+		ship_group = 10710,
+		name = "约克城赛车服",
+		type = 2,
+		remarks = "",
+		stocking_pos = "",
+		stocking_geo_path = "",
+		shop_id = 270123,
+		origin_model = "pre_char_yuekecheng2_racing_mod",
+		unlock_text = "在维修区工作站中购买角色皮肤",
+		animator = "",
+		switch_anim = "",
+		head_Icon = "dorm3Dchar/yuekecheng2",
+		hx_component = "",
+		is_show_change_skin = 0,
+		picture = "regular",
+		wear_anim = "",
+		model_id = "yuekecheng2_racing",
+		id = 107102,
+		hidden_part_apply_in_timeline = 0,
+		tags = {
+			"carwash",
+			"touch"
+		},
+		unlock = {
+			5,
+			26,
+			10710
+		},
+		hidden_part = {},
+		hx_material = {}
+	}
+	pg.base.dorm3d_resource[107103] = {
+		ship_group = 10710,
+		name = "约克城赛车服",
+		type = 2,
+		remarks = "",
+		stocking_pos = "",
+		stocking_geo_path = "",
+		shop_id = 270123,
+		origin_model = "pre_char_yuekecheng2_racing_lz_mod",
+		unlock_text = "在维修区工作站中购买角色皮肤",
+		animator = "",
+		switch_anim = "peace_01-start",
+		head_Icon = "dorm3Dchar/yuekecheng2",
+		hx_component = "",
+		is_show_change_skin = 1,
+		picture = "regular",
+		wear_anim = "",
+		model_id = "yuekecheng2_racing_noshoes",
+		id = 107103,
+		hidden_part_apply_in_timeline = 0,
+		tags = {},
+		unlock = {
+			5,
+			26,
+			10710
+		},
+		hidden_part = {},
+		hx_material = {}
+	}
+	pg.base.dorm3d_resource[107104] = {
+		ship_group = 10710,
+		name = "约克城赛车服",
+		type = 2,
+		remarks = "",
+		stocking_pos = "",
+		stocking_geo_path = "",
+		shop_id = 0,
+		origin_model = "pre_char_yuekecheng2_racing_mod",
+		unlock_text = "在维修区工作站中购买角色皮肤",
+		animator = "",
+		switch_anim = "",
+		head_Icon = "dorm3Dchar/yuekecheng2",
+		hx_component = "",
+		is_show_change_skin = 0,
+		picture = "regular",
+		wear_anim = "",
+		model_id = "yuekecheng2_racing_carwash",
+		id = 107104,
+		hidden_part_apply_in_timeline = 0,
+		tags = {},
+		unlock = {
+			5,
+			26,
+			10710
+		},
+		hidden_part = {},
+		hx_material = {}
 	}
 end)()

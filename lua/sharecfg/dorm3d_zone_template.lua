@@ -37,6 +37,9 @@ pg.dorm3d_zone_template.all = {
 	22001,
 	22002,
 	22003,
+	23001,
+	23002,
+	23003,
 	26001,
 	26002,
 	26003
@@ -95,6 +98,11 @@ pg.dorm3d_zone_template.get_id_list_by_room_id = {
 		22001,
 		22002,
 		22003
+	},
+	[23] = {
+		23001,
+		23002,
+		23003
 	},
 	[26] = {
 		26001,
@@ -532,6 +540,36 @@ pg.base.dorm3d_zone_template = {}
 		type_prioritys = "",
 		room_id = 22,
 		id = 22003,
+		touch_id = "",
+		watch_camera = "Chair",
+		special_action = ""
+	}
+	pg.base.dorm3d_zone_template[23001] = {
+		is_global = 0,
+		name = "卧室",
+		type_prioritys = "",
+		room_id = 23,
+		id = 23001,
+		touch_id = "",
+		watch_camera = "Bed",
+		special_action = ""
+	}
+	pg.base.dorm3d_zone_template[23002] = {
+		is_global = 0,
+		name = "琴房",
+		type_prioritys = "",
+		room_id = 23,
+		id = 23002,
+		touch_id = "",
+		watch_camera = "Table",
+		special_action = ""
+	}
+	pg.base.dorm3d_zone_template[23003] = {
+		is_global = 0,
+		name = "客厅",
+		type_prioritys = "",
+		room_id = 23,
+		id = 23003,
 		touch_id = "",
 		watch_camera = "Chair",
 		special_action = ""

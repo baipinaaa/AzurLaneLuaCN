@@ -3098,19 +3098,19 @@ end
 
 slot20, slot21, slot22, slot23, slot24, slot25 = nil
 
-slot26 = function(slot0, slot1)
-	slot7 = slot0:Find("__font_runs")
-	slot8 = pg.FontMgr.CheckTextFontHaveHan(slot0:GetComponent(typeof(Text)).font, slot1 and tostring(slot1) or "") and slot5.GetDefaultFont() or nil
+setTextWithFontRuns = function(slot0, slot1, slot2)
+	slot8 = slot0:Find("__font_runs")
+	slot9 = pg.FontMgr.CheckTextFontHaveHan(slot0:GetComponent(typeof(Text)).font, slot1 and tostring(slot1) or "") and slot6.GetDefaultFont() or nil
 
-	if not slot6 or not slot8 or IsNil(slot8) then
-		if slot7 then
-			setActive(slot7, false)
+	if not slot7 or not slot9 or IsNil(slot9) then
+		if slot8 then
+			setActive(slot8, false)
 
 			slot0.GetComponent(slot0, typeof(LayoutElement)).enabled = false
 		end
 
-		slot2.enabled = true
-		slot2.text = slot3
+		slot3.enabled = true
+		slot3.text = slot4
 
 		return
 	end
@@ -3120,9 +3120,9 @@ slot26 = function(slot0, slot1)
 		uv1 = ReflectionHelp.RefGetField(typeof("UnityEngine.VerticalWrapMode"), "Overflow")
 	end
 
-	slot9 = slot0.gameObject.layer
+	slot10 = slot0.gameObject.layer
 
-	slot10 = function(slot0, slot1)
+	slot11 = function(slot0, slot1)
 		slot2 = GameObject.New(slot0)
 		slot2.layer = uv0
 		slot3 = GetOrAddComponent(slot2, typeof(RectTransform))
@@ -3132,37 +3132,37 @@ slot26 = function(slot0, slot1)
 		return slot3, slot2
 	end
 
-	slot11 = nil
+	slot12 = nil
 
-	if not slot7 then
-		slot7 = slot10("__font_runs", slot0)
-		slot7.anchorMin = Vector2.zero
-		slot7.anchorMax = Vector2.one
-		slot7.offsetMin = Vector2.zero
-		slot7.offsetMax = Vector2.zero
-		slot11 = GetOrAddComponent(slot0, typeof(LayoutElement))
+	if not slot8 then
+		slot8 = slot11("__font_runs", slot0)
+		slot8.anchorMin = Vector2.zero
+		slot8.anchorMax = Vector2.one
+		slot8.offsetMin = Vector2.zero
+		slot8.offsetMax = Vector2.zero
+		slot12 = GetOrAddComponent(slot0, typeof(LayoutElement))
 	else
-		slot11 = slot0.GetComponent(slot0, typeof(LayoutElement))
+		slot12 = slot0.GetComponent(slot0, typeof(LayoutElement))
 	end
 
-	setActive(slot7, true)
+	setActive(slot8, true)
 
-	slot2.text = slot3
-	slot2.enabled = false
-	slot12 = slot2.fontSize
-	slot13 = slot2.fontStyle
-	slot14 = slot2.color
-	slot15 = slot2.lineSpacing
-	slot17 = slot2.maskable
-	slot18 = nil
-	slot19 = #((not string.find(slot3, "[\r\n]") or {
+	slot3.text = slot4
+	slot3.enabled = false
+	slot13 = slot3.fontSize
+	slot14 = slot3.fontStyle
+	slot15 = slot3.color
+	slot16 = slot3.lineSpacing
+	slot18 = slot3.maskable
+	slot19 = nil
+	slot20 = #((not string.find(slot4, "[\r\n]") or {
 		{
 			useHanFont = true,
-			text = slot3
+			text = slot4
 		}
-	}) and slot5.SplitTextFontRuns(slot3, slot2.supportRichText)) == 1 and slot2.alignment or TextAnchor.MiddleLeft
+	}) and slot6.SplitTextFontRuns(slot4, slot3.supportRichText, slot2)) == 1 and slot3.alignment or TextAnchor.MiddleLeft
 
-	slot20 = function(slot0, slot1)
+	slot21 = function(slot0, slot1)
 		slot4 = nil
 
 		if not uv0:Find("run_" .. slot0) then
@@ -3195,25 +3195,25 @@ slot26 = function(slot0, slot1)
 		return slot3, math.ceil(slot4.preferredWidth), math.ceil(slot4.preferredHeight)
 	end
 
-	slot21 = 0
 	slot22 = 0
+	slot23 = 0
 
-	for slot26, slot27 in ipairs(slot18) do
-		slot28, slot29, slot30 = slot20(slot26, slot27)
-		slot28.sizeDelta = Vector2.New(slot29, slot30)
-		slot28.anchoredPosition = Vector2.New(slot21, 0)
-		slot21 = slot21 + slot29
-		slot22 = math.max(slot22, slot30)
+	for slot27, slot28 in ipairs(slot19) do
+		slot29, slot30, slot31 = slot21(slot27, slot28)
+		slot29.sizeDelta = Vector2.New(slot30, slot31)
+		slot29.anchoredPosition = Vector2.New(slot22, 0)
+		slot22 = slot22 + slot30
+		slot23 = math.max(slot23, slot31)
 	end
 
-	for slot26 = #slot18, slot7.childCount - 1 do
-		setActive(slot7.GetChild(slot7, slot26), false)
+	for slot27 = #slot19, slot8.childCount - 1 do
+		setActive(slot8.GetChild(slot8, slot27), false)
 	end
 
-	slot11.enabled = true
-	slot11.preferredWidth = slot21
-	slot11.preferredHeight = slot22
-	slot0.sizeDelta = Vector2.New(slot21, slot22)
+	slot12.enabled = true
+	slot12.preferredWidth = slot22
+	slot12.preferredHeight = slot23
+	slot0.sizeDelta = Vector2.New(slot22, slot23)
 end
 
 slot20 = function(slot0, slot1, slot2)
@@ -3235,7 +3235,7 @@ slot20 = function(slot0, slot1, slot2)
 		slot5 = slot5 .. ("<color=#afff72>(+" .. ys.Battle.BattleConst.UltimateBonus.AuxBoostValue * 100 .. "%)</color>")
 	end
 
-	uv0(slot3:Find("value"), slot5)
+	setTextWithFontRuns(slot3:Find("value"), slot5)
 	setActive(slot3:Find("value/up"), slot1.compare and slot1.compare > 0)
 	setActive(slot3:Find("value/down"), slot1.compare and slot1.compare < 0)
 	triggerToggle(slot3, slot1.lock_open)
@@ -3541,7 +3541,7 @@ DropResultIntegration = function(slot0)
 	}))
 end
 
-slot27 = function()
+slot26 = function()
 	slot0 = {}
 	slot1 = pg.TimeMgr.GetInstance():GetServerTime()
 
@@ -3683,7 +3683,7 @@ setIntimacyIcon = function(slot0, slot1, slot2)
 	})
 end
 
-slot28 = nil
+slot27 = nil
 
 nowWorld = function()
 	uv0 = uv0 or getProxy(WorldProxy)
@@ -3718,7 +3718,7 @@ parseTimeConfig = function(slot0)
 	end
 end
 
-slot29 = {
+slot28 = {
 	__add = function (slot0, slot1)
 		return NewPos(slot0.x + slot1.x, slot0.y + slot1.y)
 	end,
@@ -3763,7 +3763,7 @@ NewPos = function(slot0, slot1)
 	return slot2
 end
 
-slot30 = nil
+slot29 = nil
 
 Timekeeping = function()
 	warning(Time.realtimeSinceStartup - (uv0 or Time.realtimeSinceStartup), Time.realtimeSinceStartup)
@@ -4045,7 +4045,7 @@ CheckShipExpOverflow = function(slot0)
 	return true
 end
 
-slot31 = {
+slot30 = {
 	[17.0] = "item_type17_tip2",
 	tech = "techpackage_item_use_confirm",
 	[16.0] = "item_type16_tip2",

@@ -69,7 +69,16 @@ pg.dorm3d_furniture_slot_template.all = {
 	2220202,
 	2220301,
 	2220302,
-	2220303
+	2220303,
+	2230101,
+	2230102,
+	2230103,
+	2230104,
+	2230201,
+	2230202,
+	2230301,
+	2230302,
+	2230303
 }
 pg.dorm3d_furniture_slot_template.get_id_list_by_room_id = {
 	{
@@ -156,6 +165,17 @@ pg.dorm3d_furniture_slot_template.get_id_list_by_room_id = {
 		2220301,
 		2220302,
 		2220303
+	},
+	[23] = {
+		2230101,
+		2230102,
+		2230103,
+		2230104,
+		2230201,
+		2230202,
+		2230301,
+		2230302,
+		2230303
 	}
 }
 pg.dorm3d_furniture_slot_template.get_id_list_by_zone_id = {
@@ -277,6 +297,21 @@ pg.dorm3d_furniture_slot_template.get_id_list_by_zone_id = {
 		2220301,
 		2220302,
 		2220303
+	},
+	[23001] = {
+		2230101,
+		2230102,
+		2230103,
+		2230104
+	},
+	[23002] = {
+		2230201,
+		2230202
+	},
+	[23003] = {
+		2230301,
+		2230302,
+		2230303
 	}
 }
 pg.base = pg.base or {}
@@ -885,5 +920,86 @@ pg.base.dorm3d_furniture_slot_template = {}
 		room_id = 22,
 		furniture_name = "pre_db_yc_billboard02",
 		zone_id = 22003
+	}
+	pg.base.dorm3d_furniture_slot_template[2230101] = {
+		id = 2230101,
+		name = "恬梦软床",
+		type = 4,
+		default_furniture = 2301,
+		room_id = 23,
+		furniture_name = "pre_db_yuekecheng01_bedroom01_0",
+		zone_id = 23001
+	}
+	pg.base.dorm3d_furniture_slot_template[2230102] = {
+		id = 2230102,
+		name = "专线电话",
+		type = 3,
+		default_furniture = 0,
+		room_id = 23,
+		furniture_name = "pre_db_ykc_telephone01",
+		zone_id = 23001
+	}
+	pg.base.dorm3d_furniture_slot_template[2230103] = {
+		id = 2230103,
+		name = "书架帆船",
+		type = 3,
+		default_furniture = 0,
+		room_id = 23,
+		furniture_name = "pre_db_ykc_decoration02",
+		zone_id = 23001
+	}
+	pg.base.dorm3d_furniture_slot_template[2230104] = {
+		id = 2230104,
+		name = "风华私藏",
+		type = 4,
+		default_furniture = 0,
+		room_id = 23,
+		furniture_name = "pre_db_yuekecheng_cornerward01",
+		zone_id = 23001
+	}
+	pg.base.dorm3d_furniture_slot_template[2230201] = {
+		id = 2230201,
+		name = "清韵钢琴",
+		type = 6,
+		default_furniture = 2302,
+		room_id = 23,
+		furniture_name = "pre_db_yuekecheng_pianoroom01_0",
+		zone_id = 23002
+	}
+	pg.base.dorm3d_furniture_slot_template[2230202] = {
+		id = 2230202,
+		name = "悠扬音箱",
+		type = 3,
+		default_furniture = 0,
+		room_id = 23,
+		furniture_name = "pre_db_ykc_electrical01",
+		zone_id = 23002
+	}
+	pg.base.dorm3d_furniture_slot_template[2230301] = {
+		id = 2230301,
+		name = "会客软座",
+		type = 5,
+		default_furniture = 2303,
+		room_id = 23,
+		furniture_name = "pre_db_yuekecheng_living01_0",
+		zone_id = 23003
+	}
+	pg.base.dorm3d_furniture_slot_template[2230302] = {
+		id = 2230302,
+		name = "静候沙漏",
+		type = 3,
+		default_furniture = 0,
+		room_id = 23,
+		furniture_name = "pre_db_ykc_decoration03",
+		zone_id = 23003
+	}
+	pg.base.dorm3d_furniture_slot_template[2230303] = {
+		id = 2230303,
+		name = "展翼金鹰",
+		type = 3,
+		default_furniture = 0,
+		room_id = 23,
+		furniture_name = "pre_db_ykc_decoration01",
+		zone_id = 23003
 	}
 end)()

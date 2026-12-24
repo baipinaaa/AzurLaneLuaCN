@@ -10,7 +10,11 @@ pg.dorm3d_carwash_pos.all = {
 	5,
 	6,
 	7,
-	8
+	8,
+	10,
+	11,
+	12,
+	13
 }
 pg.base = pg.base or {}
 pg.base.dorm3d_carwash_pos = {}
@@ -18,6 +22,7 @@ pg.base.dorm3d_carwash_pos = {}
 (function ()
 	pg.base.dorm3d_carwash_pos[1] = {
 		phase2_camera = "",
+		extra_item = "",
 		hit_reaction_layer = "idle1",
 		pos = "nxmf_1",
 		phase2_glass_effect = 0,
@@ -35,6 +40,7 @@ pg.base.dorm3d_carwash_pos = {}
 	}
 	pg.base.dorm3d_carwash_pos[2] = {
 		phase2_camera = "",
+		extra_item = "",
 		hit_reaction_layer = "idle1",
 		pos = "nxmf_2",
 		phase2_glass_effect = 0,
@@ -53,6 +59,7 @@ pg.base.dorm3d_carwash_pos = {}
 	}
 	pg.base.dorm3d_carwash_pos[3] = {
 		phase2_camera = "",
+		extra_item = "",
 		hit_reaction_layer = "idle1",
 		pos = "nxmf_3",
 		phase2_glass_effect = 0,
@@ -69,6 +76,7 @@ pg.base.dorm3d_carwash_pos = {}
 	}
 	pg.base.dorm3d_carwash_pos[4] = {
 		phase2_camera = "InsideCarCamera_nx",
+		extra_item = "",
 		hit_reaction_layer = "",
 		pos = "nxmf_3",
 		phase2_glass_effect = 0,
@@ -84,6 +92,7 @@ pg.base.dorm3d_carwash_pos = {}
 	}
 	pg.base.dorm3d_carwash_pos[5] = {
 		phase2_camera = "",
+		extra_item = "",
 		hit_reaction_layer = "idle1",
 		pos = "yc_1",
 		phase2_glass_effect = 0,
@@ -100,6 +109,7 @@ pg.base.dorm3d_carwash_pos = {}
 	}
 	pg.base.dorm3d_carwash_pos[6] = {
 		phase2_camera = "",
+		extra_item = "",
 		hit_reaction_layer = "idle1",
 		pos = "yc_2",
 		phase2_glass_effect = 0,
@@ -118,6 +128,7 @@ pg.base.dorm3d_carwash_pos = {}
 	}
 	pg.base.dorm3d_carwash_pos[7] = {
 		phase2_camera = "",
+		extra_item = "",
 		hit_reaction_layer = "idle2",
 		pos = "yc_3",
 		phase2_glass_effect = 0,
@@ -134,6 +145,7 @@ pg.base.dorm3d_carwash_pos = {}
 	}
 	pg.base.dorm3d_carwash_pos[8] = {
 		phase2_camera = "InsideCarCamera_yc",
+		extra_item = "",
 		hit_reaction_layer = "",
 		pos = "yc_3",
 		phase2_glass_effect = 0,
@@ -144,6 +156,84 @@ pg.base.dorm3d_carwash_pos = {}
 		car_idle_anim = "XC4_idle_car",
 		fury_anim = {
 			110
+		}
+	}
+	pg.base.dorm3d_carwash_pos[10] = {
+		phase2_camera = "",
+		hit_reaction_layer = "idle1",
+		pos = "ykc_1",
+		phase2_glass_effect = 0,
+		mood_value = 0,
+		idle_anim = "XC1_idle",
+		id = 10,
+		car_touch_anim = "",
+		car_idle_anim = "XC1_idle_car",
+		fury_anim = {
+			301,
+			302,
+			303,
+			304
+		},
+		extra_item = {
+			"dorm3d/furniture/prefabs/pay_carwash/pre_db_cloth_xc",
+			"XC1_idle-bu"
+		}
+	}
+	pg.base.dorm3d_carwash_pos[11] = {
+		phase2_camera = "",
+		extra_item = "",
+		hit_reaction_layer = "idle1",
+		pos = "ykc_2",
+		phase2_glass_effect = 0,
+		mood_value = 30,
+		idle_anim = "XC2_idle",
+		id = 11,
+		car_touch_anim = "",
+		car_idle_anim = "XC1_idle_car",
+		fury_anim = {
+			305,
+			306,
+			307,
+			308,
+			399
+		}
+	}
+	pg.base.dorm3d_carwash_pos[12] = {
+		phase2_camera = "",
+		hit_reaction_layer = "idle1",
+		pos = "ykc_3",
+		phase2_glass_effect = 0,
+		mood_value = 60,
+		idle_anim = "XC3_idle",
+		id = 12,
+		car_touch_anim = "",
+		car_idle_anim = "XC1_idle_car",
+		fury_anim = {
+			311,
+			312,
+			304
+		},
+		extra_item = {
+			"dorm3d/furniture/prefabs/pay_carwash/pre_db_cloth_xc",
+			"XC3_idle-bu"
+		}
+	}
+	pg.base.dorm3d_carwash_pos[13] = {
+		phase2_camera = "InsideCarCamera_nx",
+		hit_reaction_layer = "",
+		pos = "ykc_3",
+		phase2_glass_effect = 0,
+		mood_value = 100,
+		idle_anim = "XC3_idle",
+		id = 13,
+		car_touch_anim = "",
+		car_idle_anim = "XC1_idle_car",
+		fury_anim = {
+			320
+		},
+		extra_item = {
+			"dorm3d/furniture/prefabs/pay_carwash/pre_db_cloth_xc",
+			"XC3_idle-bu"
 		}
 	}
 end)()

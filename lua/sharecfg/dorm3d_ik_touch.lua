@@ -44,7 +44,9 @@ pg.dorm3d_ik_touch.all = {
 	7001005,
 	7001006,
 	8001001,
-	8001002
+	8001002,
+	9001001,
+	9001002
 }
 pg.base = pg.base or {}
 pg.base.dorm3d_ik_touch = {}
@@ -712,5 +714,45 @@ pg.base.dorm3d_ik_touch = {}
 		vibrate = "",
 		action_emote = "",
 		id = 8001002
+	}
+	pg.base.dorm3d_ik_touch[9001001] = {
+		hold_time = 0,
+		char_id = 10710,
+		body = "LeftHand",
+		action_emote = "",
+		id = 9001001,
+		scene_item = "",
+		ik_move = "",
+		trigger_type = 1,
+		vibrate = {
+			{
+				100,
+				0.2
+			}
+		},
+		tip_offset = {
+			0,
+			0
+		}
+	}
+	pg.base.dorm3d_ik_touch[9001002] = {
+		hold_time = 0,
+		char_id = 10710,
+		body = "RightHand",
+		action_emote = "",
+		id = 9001002,
+		scene_item = "",
+		ik_move = "",
+		trigger_type = 1,
+		vibrate = {
+			{
+				100,
+				0.2
+			}
+		},
+		tip_offset = {
+			0,
+			0
+		}
 	}
 end)()

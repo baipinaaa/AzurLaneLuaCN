@@ -86000,7 +86000,9 @@ _G.pg.base.equip_data_template[14540] = {
 		}
 	},
 	restore_item = {},
-	upgrade_formula_id = {}
+	upgrade_formula_id = {
+		14540
+	}
 }
 
 _G.pg.base.equip_data_template[14541] = {
@@ -148038,6 +148040,605 @@ _G.pg.base.equip_data_template[26553] = {
 	}
 }
 
+_G.pg.base.equip_data_template[26560] = {
+	destory_gold = 36,
+	trans_use_gold = 60,
+	next = 26561,
+	type = 6,
+	group = 26560,
+	restore_gold = 0,
+	important = 2,
+	prev = 0,
+	id = 26560,
+	equip_limit = 0,
+	level = 1,
+	ship_type_forbidden = {
+		22,
+		23,
+		24
+	},
+	trans_use_item = {
+		{
+			17031,
+			3
+		}
+	},
+	destory_item = {
+		{
+			17033,
+			1
+		}
+	},
+	restore_item = {},
+	upgrade_formula_id = {
+		26560
+	}
+}
+
+_G.pg.base.equip_data_template[26561] = {
+	next = 26562,
+	destory_gold = 51,
+	trans_use_gold = 180,
+	base = 26560,
+	id = 26561,
+	prev = 26560,
+	restore_gold = 60,
+	level = 2,
+	trans_use_item = {
+		{
+			17031,
+			9
+		}
+	},
+	destory_item = {
+		{
+			17031,
+			1
+		},
+		{
+			17033,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			3
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[26562] = {
+	next = 26563,
+	destory_gold = 96,
+	trans_use_gold = 300,
+	base = 26560,
+	id = 26562,
+	prev = 26561,
+	restore_gold = 240,
+	level = 3,
+	trans_use_item = {
+		{
+			17031,
+			15
+		}
+	},
+	destory_item = {
+		{
+			17031,
+			3
+		},
+		{
+			17033,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			12
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[26563] = {
+	next = 26564,
+	destory_gold = 171,
+	trans_use_gold = 480,
+	base = 26560,
+	id = 26563,
+	prev = 26562,
+	restore_gold = 540,
+	level = 4,
+	trans_use_item = {
+		{
+			17032,
+			24
+		}
+	},
+	destory_item = {
+		{
+			17031,
+			7
+		},
+		{
+			17033,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			27
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[26564] = {
+	next = 26565,
+	destory_gold = 291,
+	trans_use_gold = 660,
+	base = 26560,
+	id = 26564,
+	prev = 26563,
+	restore_gold = 1020,
+	level = 5,
+	trans_use_item = {
+		{
+			17032,
+			33
+		}
+	},
+	destory_item = {
+		{
+			17031,
+			7
+		},
+		{
+			17032,
+			6
+		},
+		{
+			17033,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			27
+		},
+		{
+			17032,
+			24
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[26565] = {
+	next = 26566,
+	destory_gold = 456,
+	trans_use_gold = 840,
+	base = 26560,
+	id = 26565,
+	prev = 26564,
+	restore_gold = 1680,
+	level = 6,
+	trans_use_item = {
+		{
+			17032,
+			42
+		}
+	},
+	destory_item = {
+		{
+			17031,
+			7
+		},
+		{
+			17032,
+			14
+		},
+		{
+			17033,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			27
+		},
+		{
+			17032,
+			57
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[26566] = {
+	next = 26567,
+	destory_gold = 666,
+	trans_use_gold = 1080,
+	base = 26560,
+	id = 26566,
+	prev = 26565,
+	restore_gold = 2520,
+	level = 7,
+	trans_use_item = {
+		{
+			17033,
+			54
+		}
+	},
+	destory_item = {
+		{
+			17031,
+			7
+		},
+		{
+			17032,
+			25
+		},
+		{
+			17033,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			27
+		},
+		{
+			17032,
+			99
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[26567] = {
+	next = 26568,
+	destory_gold = 936,
+	trans_use_gold = 1320,
+	base = 26560,
+	id = 26567,
+	prev = 26566,
+	restore_gold = 3600,
+	level = 8,
+	trans_use_item = {
+		{
+			17033,
+			66
+		}
+	},
+	destory_item = {
+		{
+			17031,
+			7
+		},
+		{
+			17032,
+			25
+		},
+		{
+			17033,
+			15
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			27
+		},
+		{
+			17032,
+			99
+		},
+		{
+			17033,
+			54
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[26568] = {
+	next = 26569,
+	destory_gold = 1266,
+	trans_use_gold = 1560,
+	base = 26560,
+	id = 26568,
+	prev = 26567,
+	restore_gold = 4920,
+	level = 9,
+	trans_use_item = {
+		{
+			17033,
+			78
+		}
+	},
+	destory_item = {
+		{
+			17031,
+			7
+		},
+		{
+			17032,
+			25
+		},
+		{
+			17033,
+			31
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			27
+		},
+		{
+			17032,
+			99
+		},
+		{
+			17033,
+			120
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[26569] = {
+	next = 26570,
+	destory_gold = 1656,
+	trans_use_gold = 1800,
+	base = 26560,
+	id = 26569,
+	prev = 26568,
+	restore_gold = 6480,
+	level = 10,
+	trans_use_item = {
+		{
+			17033,
+			90
+		}
+	},
+	destory_item = {
+		{
+			17031,
+			7
+		},
+		{
+			17032,
+			25
+		},
+		{
+			17033,
+			51
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			27
+		},
+		{
+			17032,
+			99
+		},
+		{
+			17033,
+			198
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[26570] = {
+	next = 26571,
+	destory_gold = 2106,
+	trans_use_gold = 2100,
+	base = 26560,
+	id = 26570,
+	prev = 26569,
+	restore_gold = 8280,
+	level = 11,
+	trans_use_item = {
+		{
+			17034,
+			105
+		}
+	},
+	destory_item = {
+		{
+			17031,
+			7
+		},
+		{
+			17032,
+			25
+		},
+		{
+			17033,
+			73
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			27
+		},
+		{
+			17032,
+			99
+		},
+		{
+			17033,
+			288
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[26571] = {
+	next = 26572,
+	destory_gold = 2631,
+	trans_use_gold = 2400,
+	base = 26560,
+	id = 26571,
+	prev = 26570,
+	restore_gold = 10380,
+	level = 12,
+	trans_use_item = {
+		{
+			17034,
+			120
+		}
+	},
+	destory_item = {
+		{
+			17031,
+			7
+		},
+		{
+			17032,
+			25
+		},
+		{
+			17033,
+			73
+		},
+		{
+			17034,
+			27
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			27
+		},
+		{
+			17032,
+			99
+		},
+		{
+			17033,
+			288
+		},
+		{
+			17034,
+			105
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[26572] = {
+	next = 26573,
+	destory_gold = 3231,
+	trans_use_gold = 2700,
+	base = 26560,
+	id = 26572,
+	prev = 26571,
+	restore_gold = 12780,
+	level = 13,
+	trans_use_item = {
+		{
+			17034,
+			135
+		},
+		{
+			17991,
+			5
+		}
+	},
+	destory_item = {
+		{
+			17031,
+			7
+		},
+		{
+			17032,
+			25
+		},
+		{
+			17033,
+			73
+		},
+		{
+			17034,
+			57
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			27
+		},
+		{
+			17032,
+			99
+		},
+		{
+			17033,
+			288
+		},
+		{
+			17034,
+			225
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[26573] = {
+	next = 0,
+	destory_gold = 3906,
+	trans_use_gold = 0,
+	base = 26560,
+	id = 26573,
+	prev = 26572,
+	restore_gold = 15480,
+	level = 14,
+	trans_use_item = {},
+	destory_item = {
+		{
+			17031,
+			7
+		},
+		{
+			17032,
+			25
+		},
+		{
+			17033,
+			73
+		},
+		{
+			17034,
+			90
+		}
+	},
+	restore_item = {
+		{
+			17031,
+			27
+		},
+		{
+			17032,
+			99
+		},
+		{
+			17033,
+			288
+		},
+		{
+			17034,
+			360
+		},
+		{
+			17991,
+			5
+		}
+	}
+}
+
 _G.pg.base.equip_data_template[26600] = {
 	destory_gold = 25,
 	trans_use_gold = 20,
@@ -175510,7 +176111,9 @@ _G.pg.base.equip_data_template[32360] = {
 		}
 	},
 	restore_item = {},
-	upgrade_formula_id = {}
+	upgrade_formula_id = {
+		32360
+	}
 }
 
 _G.pg.base.equip_data_template[32361] = {
@@ -182830,7 +183433,10 @@ _G.pg.base.equip_data_template[34240] = {
 		}
 	},
 	restore_item = {},
-	upgrade_formula_id = {}
+	upgrade_formula_id = {
+		34240,
+		34241
+	}
 }
 
 _G.pg.base.equip_data_template[34241] = {
@@ -184430,6 +185036,605 @@ _G.pg.base.equip_data_template[34333] = {
 	base = 34320,
 	id = 34333,
 	prev = 34332,
+	restore_gold = 5760,
+	level = 14,
+	trans_use_item = {},
+	destory_item = {
+		{
+			17011,
+			3
+		},
+		{
+			17012,
+			8
+		},
+		{
+			17013,
+			25
+		},
+		{
+			17014,
+			30
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			9
+		},
+		{
+			17012,
+			33
+		},
+		{
+			17013,
+			96
+		},
+		{
+			17014,
+			120
+		},
+		{
+			17990,
+			5
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34340] = {
+	destory_gold = 25,
+	trans_use_gold = 20,
+	next = 34341,
+	type = 4,
+	group = 34340,
+	restore_gold = 0,
+	important = 2,
+	prev = 0,
+	id = 34340,
+	equip_limit = 0,
+	level = 1,
+	ship_type_forbidden = {
+		22,
+		23,
+		24
+	},
+	trans_use_item = {
+		{
+			17011,
+			1
+		}
+	},
+	destory_item = {
+		{
+			17013,
+			1
+		}
+	},
+	restore_item = {},
+	upgrade_formula_id = {
+		34340
+	}
+}
+
+_G.pg.base.equip_data_template[34341] = {
+	next = 34342,
+	destory_gold = 30,
+	trans_use_gold = 60,
+	base = 34340,
+	id = 34341,
+	prev = 34340,
+	restore_gold = 20,
+	level = 2,
+	trans_use_item = {
+		{
+			17011,
+			3
+		}
+	},
+	destory_item = {
+		{
+			17011,
+			1
+		},
+		{
+			17013,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			1
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34342] = {
+	next = 34343,
+	destory_gold = 45,
+	trans_use_gold = 100,
+	base = 34340,
+	id = 34342,
+	prev = 34341,
+	restore_gold = 80,
+	level = 3,
+	trans_use_item = {
+		{
+			17011,
+			5
+		}
+	},
+	destory_item = {
+		{
+			17011,
+			2
+		},
+		{
+			17013,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			4
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34343] = {
+	next = 34344,
+	destory_gold = 70,
+	trans_use_gold = 160,
+	base = 34340,
+	id = 34343,
+	prev = 34342,
+	restore_gold = 180,
+	level = 4,
+	trans_use_item = {
+		{
+			17012,
+			8
+		}
+	},
+	destory_item = {
+		{
+			17011,
+			3
+		},
+		{
+			17013,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			9
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34344] = {
+	next = 34345,
+	destory_gold = 110,
+	trans_use_gold = 220,
+	base = 34340,
+	id = 34344,
+	prev = 34343,
+	restore_gold = 340,
+	level = 5,
+	trans_use_item = {
+		{
+			17012,
+			11
+		}
+	},
+	destory_item = {
+		{
+			17011,
+			3
+		},
+		{
+			17012,
+			2
+		},
+		{
+			17013,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			9
+		},
+		{
+			17012,
+			8
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34345] = {
+	next = 34346,
+	destory_gold = 165,
+	trans_use_gold = 280,
+	base = 34340,
+	id = 34345,
+	prev = 34344,
+	restore_gold = 560,
+	level = 6,
+	trans_use_item = {
+		{
+			17012,
+			14
+		}
+	},
+	destory_item = {
+		{
+			17011,
+			3
+		},
+		{
+			17012,
+			5
+		},
+		{
+			17013,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			9
+		},
+		{
+			17012,
+			19
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34346] = {
+	next = 34347,
+	destory_gold = 235,
+	trans_use_gold = 360,
+	base = 34340,
+	id = 34346,
+	prev = 34345,
+	restore_gold = 840,
+	level = 7,
+	trans_use_item = {
+		{
+			17013,
+			18
+		}
+	},
+	destory_item = {
+		{
+			17011,
+			3
+		},
+		{
+			17012,
+			8
+		},
+		{
+			17013,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			9
+		},
+		{
+			17012,
+			33
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34347] = {
+	next = 34348,
+	destory_gold = 325,
+	trans_use_gold = 440,
+	base = 34340,
+	id = 34347,
+	prev = 34346,
+	restore_gold = 1200,
+	level = 8,
+	trans_use_item = {
+		{
+			17013,
+			22
+		}
+	},
+	destory_item = {
+		{
+			17011,
+			3
+		},
+		{
+			17012,
+			8
+		},
+		{
+			17013,
+			6
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			9
+		},
+		{
+			17012,
+			33
+		},
+		{
+			17013,
+			18
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34348] = {
+	next = 34349,
+	destory_gold = 435,
+	trans_use_gold = 520,
+	base = 34340,
+	id = 34348,
+	prev = 34347,
+	restore_gold = 1640,
+	level = 9,
+	trans_use_item = {
+		{
+			17013,
+			26
+		}
+	},
+	destory_item = {
+		{
+			17011,
+			3
+		},
+		{
+			17012,
+			8
+		},
+		{
+			17013,
+			11
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			9
+		},
+		{
+			17012,
+			33
+		},
+		{
+			17013,
+			40
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34349] = {
+	next = 34350,
+	destory_gold = 565,
+	trans_use_gold = 600,
+	base = 34340,
+	id = 34349,
+	prev = 34348,
+	restore_gold = 2160,
+	level = 10,
+	trans_use_item = {
+		{
+			17013,
+			30
+		}
+	},
+	destory_item = {
+		{
+			17011,
+			3
+		},
+		{
+			17012,
+			8
+		},
+		{
+			17013,
+			17
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			9
+		},
+		{
+			17012,
+			33
+		},
+		{
+			17013,
+			66
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34350] = {
+	next = 34351,
+	destory_gold = 715,
+	trans_use_gold = 800,
+	base = 34340,
+	id = 34350,
+	prev = 34349,
+	restore_gold = 2760,
+	level = 11,
+	trans_use_item = {
+		{
+			17014,
+			35
+		}
+	},
+	destory_item = {
+		{
+			17011,
+			3
+		},
+		{
+			17012,
+			8
+		},
+		{
+			17013,
+			25
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			9
+		},
+		{
+			17012,
+			33
+		},
+		{
+			17013,
+			96
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34351] = {
+	next = 34352,
+	destory_gold = 915,
+	trans_use_gold = 1000,
+	base = 34340,
+	id = 34351,
+	prev = 34350,
+	restore_gold = 3560,
+	level = 12,
+	trans_use_item = {
+		{
+			17014,
+			40
+		}
+	},
+	destory_item = {
+		{
+			17011,
+			3
+		},
+		{
+			17012,
+			8
+		},
+		{
+			17013,
+			25
+		},
+		{
+			17014,
+			9
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			9
+		},
+		{
+			17012,
+			33
+		},
+		{
+			17013,
+			96
+		},
+		{
+			17014,
+			35
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34352] = {
+	next = 34353,
+	destory_gold = 1165,
+	trans_use_gold = 1200,
+	base = 34340,
+	id = 34352,
+	prev = 34351,
+	restore_gold = 4560,
+	level = 13,
+	trans_use_item = {
+		{
+			17014,
+			45
+		},
+		{
+			17990,
+			5
+		}
+	},
+	destory_item = {
+		{
+			17011,
+			3
+		},
+		{
+			17012,
+			8
+		},
+		{
+			17013,
+			25
+		},
+		{
+			17014,
+			19
+		}
+	},
+	restore_item = {
+		{
+			17011,
+			9
+		},
+		{
+			17012,
+			33
+		},
+		{
+			17013,
+			96
+		},
+		{
+			17014,
+			75
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[34353] = {
+	next = 0,
+	destory_gold = 1465,
+	trans_use_gold = 0,
+	base = 34340,
+	id = 34353,
+	prev = 34352,
 	restore_gold = 5760,
 	level = 14,
 	trans_use_item = {},
@@ -226190,7 +227395,9 @@ _G.pg.base.equip_data_template[42360] = {
 		}
 	},
 	restore_item = {},
-	upgrade_formula_id = {}
+	upgrade_formula_id = {
+		42360
+	}
 }
 
 _G.pg.base.equip_data_template[42361] = {
@@ -230049,7 +231256,9 @@ _G.pg.base.equip_data_template[43160] = {
 		}
 	},
 	restore_item = {},
-	upgrade_formula_id = {}
+	upgrade_formula_id = {
+		43160
+	}
 }
 
 _G.pg.base.equip_data_template[43161] = {
@@ -248871,7 +250080,9 @@ _G.pg.base.equip_data_template[46420] = {
 		}
 	},
 	restore_item = {},
-	upgrade_formula_id = {}
+	upgrade_formula_id = {
+		46420
+	}
 }
 
 _G.pg.base.equip_data_template[46421] = {
@@ -249443,7 +250654,7 @@ _G.pg.base.equip_data_template[46440] = {
 	trans_use_gold = 20,
 	next = 46441,
 	type = 6,
-	group = 46260,
+	group = 46440,
 	restore_gold = 0,
 	important = 1,
 	prev = 0,
@@ -302082,7 +303293,9 @@ _G.pg.base.equip_data_template[90260] = {
 		}
 	},
 	restore_item = {},
-	upgrade_formula_id = {}
+	upgrade_formula_id = {
+		90260
+	}
 }
 
 _G.pg.base.equip_data_template[90261] = {
@@ -305606,7 +306819,9 @@ _G.pg.base.equip_data_template[90480] = {
 		}
 	},
 	restore_item = {},
-	upgrade_formula_id = {}
+	upgrade_formula_id = {
+		90480
+	}
 }
 
 _G.pg.base.equip_data_template[90481] = {
@@ -330489,7 +331704,9 @@ _G.pg.base.equip_data_template[95760] = {
 		}
 	},
 	restore_item = {},
-	upgrade_formula_id = {}
+	upgrade_formula_id = {
+		95760
+	}
 }
 
 _G.pg.base.equip_data_template[95761] = {
@@ -330938,6 +332155,273 @@ _G.pg.base.equip_data_template[95771] = {
 	}
 }
 
+_G.pg.base.equip_data_template[95780] = {
+	destory_gold = 9,
+	trans_use_gold = 20,
+	next = 95781,
+	type = 7,
+	group = 95780,
+	restore_gold = 0,
+	important = 1,
+	prev = 0,
+	id = 95780,
+	equip_limit = 0,
+	level = 1,
+	ship_type_forbidden = {
+		22,
+		23,
+		24
+	},
+	trans_use_item = {
+		{
+			17041,
+			1
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			1
+		}
+	},
+	restore_item = {},
+	upgrade_formula_id = {}
+}
+
+_G.pg.base.equip_data_template[95781] = {
+	next = 95782,
+	destory_gold = 14,
+	trans_use_gold = 60,
+	base = 95780,
+	id = 95781,
+	prev = 95780,
+	restore_gold = 20,
+	level = 2,
+	trans_use_item = {
+		{
+			17041,
+			3
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			2
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			1
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95782] = {
+	next = 95783,
+	destory_gold = 29,
+	trans_use_gold = 100,
+	base = 95780,
+	id = 95782,
+	prev = 95781,
+	restore_gold = 80,
+	level = 3,
+	trans_use_item = {
+		{
+			17041,
+			5
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			4
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95783] = {
+	next = 95784,
+	destory_gold = 54,
+	trans_use_gold = 160,
+	base = 95780,
+	id = 95783,
+	prev = 95782,
+	restore_gold = 180,
+	level = 4,
+	trans_use_item = {
+		{
+			17042,
+			8
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			4
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95784] = {
+	next = 95785,
+	destory_gold = 94,
+	trans_use_gold = 220,
+	base = 95780,
+	id = 95784,
+	prev = 95783,
+	restore_gold = 340,
+	level = 5,
+	trans_use_item = {
+		{
+			17042,
+			11
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			4
+		},
+		{
+			17042,
+			2
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			8
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95785] = {
+	next = 95786,
+	destory_gold = 149,
+	trans_use_gold = 280,
+	base = 95780,
+	id = 95785,
+	prev = 95784,
+	restore_gold = 560,
+	level = 6,
+	trans_use_item = {
+		{
+			17042,
+			14
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			4
+		},
+		{
+			17042,
+			5
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			19
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95786] = {
+	next = 95787,
+	destory_gold = 219,
+	trans_use_gold = 360,
+	base = 95780,
+	id = 95786,
+	prev = 95785,
+	restore_gold = 840,
+	level = 7,
+	trans_use_item = {
+		{
+			17043,
+			18
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			4
+		},
+		{
+			17042,
+			8
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95787] = {
+	next = 0,
+	destory_gold = 309,
+	trans_use_gold = 0,
+	base = 95780,
+	id = 95787,
+	prev = 95786,
+	restore_gold = 1200,
+	level = 8,
+	trans_use_item = {},
+	destory_item = {
+		{
+			17041,
+			4
+		},
+		{
+			17042,
+			8
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			18
+		}
+	}
+}
+
 _G.pg.base.equip_data_template[95800] = {
 	destory_gold = 4,
 	trans_use_gold = 20,
@@ -331304,7 +332788,9 @@ _G.pg.base.equip_data_template[95840] = {
 		}
 	},
 	restore_item = {},
-	upgrade_formula_id = {}
+	upgrade_formula_id = {
+		95840
+	}
 }
 
 _G.pg.base.equip_data_template[95841] = {
@@ -331749,6 +333235,1205 @@ _G.pg.base.equip_data_template[95851] = {
 		{
 			17990,
 			1
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95860] = {
+	destory_gold = 25,
+	trans_use_gold = 20,
+	next = 95861,
+	type = 7,
+	group = 95860,
+	restore_gold = 0,
+	important = 2,
+	prev = 0,
+	id = 95860,
+	equip_limit = 0,
+	level = 1,
+	ship_type_forbidden = {
+		22,
+		23,
+		24
+	},
+	trans_use_item = {
+		{
+			17041,
+			1
+		}
+	},
+	destory_item = {
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {},
+	upgrade_formula_id = {
+		95860
+	}
+}
+
+_G.pg.base.equip_data_template[95861] = {
+	next = 95862,
+	destory_gold = 30,
+	trans_use_gold = 60,
+	base = 95860,
+	id = 95861,
+	prev = 95860,
+	restore_gold = 20,
+	level = 2,
+	trans_use_item = {
+		{
+			17041,
+			3
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			1
+		},
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			1
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95862] = {
+	next = 95863,
+	destory_gold = 45,
+	trans_use_gold = 100,
+	base = 95860,
+	id = 95862,
+	prev = 95861,
+	restore_gold = 80,
+	level = 3,
+	trans_use_item = {
+		{
+			17041,
+			5
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			2
+		},
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			4
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95863] = {
+	next = 95864,
+	destory_gold = 70,
+	trans_use_gold = 160,
+	base = 95860,
+	id = 95863,
+	prev = 95862,
+	restore_gold = 180,
+	level = 4,
+	trans_use_item = {
+		{
+			17042,
+			8
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95864] = {
+	next = 95865,
+	destory_gold = 110,
+	trans_use_gold = 220,
+	base = 95860,
+	id = 95864,
+	prev = 95863,
+	restore_gold = 340,
+	level = 5,
+	trans_use_item = {
+		{
+			17042,
+			11
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			2
+		},
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			8
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95865] = {
+	next = 95866,
+	destory_gold = 165,
+	trans_use_gold = 280,
+	base = 95860,
+	id = 95865,
+	prev = 95864,
+	restore_gold = 560,
+	level = 6,
+	trans_use_item = {
+		{
+			17042,
+			14
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			5
+		},
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			19
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95866] = {
+	next = 95867,
+	destory_gold = 235,
+	trans_use_gold = 360,
+	base = 95860,
+	id = 95866,
+	prev = 95865,
+	restore_gold = 840,
+	level = 7,
+	trans_use_item = {
+		{
+			17043,
+			18
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95867] = {
+	next = 95868,
+	destory_gold = 325,
+	trans_use_gold = 440,
+	base = 95860,
+	id = 95867,
+	prev = 95866,
+	restore_gold = 1200,
+	level = 8,
+	trans_use_item = {
+		{
+			17043,
+			22
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			6
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			18
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95868] = {
+	next = 95869,
+	destory_gold = 435,
+	trans_use_gold = 520,
+	base = 95860,
+	id = 95868,
+	prev = 95867,
+	restore_gold = 1640,
+	level = 9,
+	trans_use_item = {
+		{
+			17043,
+			26
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			11
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			40
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95869] = {
+	next = 95870,
+	destory_gold = 565,
+	trans_use_gold = 600,
+	base = 95860,
+	id = 95869,
+	prev = 95868,
+	restore_gold = 2160,
+	level = 10,
+	trans_use_item = {
+		{
+			17043,
+			30
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			17
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			66
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95870] = {
+	next = 95871,
+	destory_gold = 715,
+	trans_use_gold = 800,
+	base = 95860,
+	id = 95870,
+	prev = 95869,
+	restore_gold = 2760,
+	level = 11,
+	trans_use_item = {
+		{
+			17044,
+			35
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			25
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			96
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95871] = {
+	next = 95872,
+	destory_gold = 915,
+	trans_use_gold = 1000,
+	base = 95860,
+	id = 95871,
+	prev = 95870,
+	restore_gold = 3560,
+	level = 12,
+	trans_use_item = {
+		{
+			17044,
+			40
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			25
+		},
+		{
+			17044,
+			9
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			96
+		},
+		{
+			17044,
+			35
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95872] = {
+	next = 95873,
+	destory_gold = 1165,
+	trans_use_gold = 1200,
+	base = 95860,
+	id = 95872,
+	prev = 95871,
+	restore_gold = 4560,
+	level = 13,
+	trans_use_item = {
+		{
+			17044,
+			45
+		},
+		{
+			17990,
+			5
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			25
+		},
+		{
+			17044,
+			19
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			96
+		},
+		{
+			17044,
+			75
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95873] = {
+	next = 0,
+	destory_gold = 1465,
+	trans_use_gold = 0,
+	base = 95860,
+	id = 95873,
+	prev = 95872,
+	restore_gold = 5760,
+	level = 14,
+	trans_use_item = {},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			25
+		},
+		{
+			17044,
+			30
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			96
+		},
+		{
+			17044,
+			120
+		},
+		{
+			17990,
+			5
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95880] = {
+	destory_gold = 25,
+	trans_use_gold = 20,
+	next = 95881,
+	type = 8,
+	group = 95880,
+	restore_gold = 0,
+	important = 2,
+	prev = 0,
+	id = 95880,
+	equip_limit = 0,
+	level = 1,
+	ship_type_forbidden = {
+		10,
+		22,
+		23,
+		24
+	},
+	trans_use_item = {
+		{
+			17041,
+			1
+		}
+	},
+	destory_item = {
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {},
+	upgrade_formula_id = {
+		95880
+	}
+}
+
+_G.pg.base.equip_data_template[95881] = {
+	next = 95882,
+	destory_gold = 30,
+	trans_use_gold = 60,
+	base = 95880,
+	id = 95881,
+	prev = 95880,
+	restore_gold = 20,
+	level = 2,
+	trans_use_item = {
+		{
+			17041,
+			3
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			1
+		},
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			1
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95882] = {
+	next = 95883,
+	destory_gold = 45,
+	trans_use_gold = 100,
+	base = 95880,
+	id = 95882,
+	prev = 95881,
+	restore_gold = 80,
+	level = 3,
+	trans_use_item = {
+		{
+			17041,
+			5
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			2
+		},
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			4
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95883] = {
+	next = 95884,
+	destory_gold = 70,
+	trans_use_gold = 160,
+	base = 95880,
+	id = 95883,
+	prev = 95882,
+	restore_gold = 180,
+	level = 4,
+	trans_use_item = {
+		{
+			17042,
+			8
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95884] = {
+	next = 95885,
+	destory_gold = 110,
+	trans_use_gold = 220,
+	base = 95880,
+	id = 95884,
+	prev = 95883,
+	restore_gold = 340,
+	level = 5,
+	trans_use_item = {
+		{
+			17042,
+			11
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			2
+		},
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			8
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95885] = {
+	next = 95886,
+	destory_gold = 165,
+	trans_use_gold = 280,
+	base = 95880,
+	id = 95885,
+	prev = 95884,
+	restore_gold = 560,
+	level = 6,
+	trans_use_item = {
+		{
+			17042,
+			14
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			5
+		},
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			19
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95886] = {
+	next = 95887,
+	destory_gold = 235,
+	trans_use_gold = 360,
+	base = 95880,
+	id = 95886,
+	prev = 95885,
+	restore_gold = 840,
+	level = 7,
+	trans_use_item = {
+		{
+			17043,
+			18
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			1
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95887] = {
+	next = 95888,
+	destory_gold = 325,
+	trans_use_gold = 440,
+	base = 95880,
+	id = 95887,
+	prev = 95886,
+	restore_gold = 1200,
+	level = 8,
+	trans_use_item = {
+		{
+			17043,
+			22
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			6
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			18
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95888] = {
+	next = 95889,
+	destory_gold = 435,
+	trans_use_gold = 520,
+	base = 95880,
+	id = 95888,
+	prev = 95887,
+	restore_gold = 1640,
+	level = 9,
+	trans_use_item = {
+		{
+			17043,
+			26
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			11
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			40
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95889] = {
+	next = 95890,
+	destory_gold = 565,
+	trans_use_gold = 600,
+	base = 95880,
+	id = 95889,
+	prev = 95888,
+	restore_gold = 2160,
+	level = 10,
+	trans_use_item = {
+		{
+			17043,
+			30
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			17
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			66
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95890] = {
+	next = 95891,
+	destory_gold = 715,
+	trans_use_gold = 800,
+	base = 95880,
+	id = 95890,
+	prev = 95889,
+	restore_gold = 2760,
+	level = 11,
+	trans_use_item = {
+		{
+			17044,
+			35
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			25
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			96
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95891] = {
+	next = 95892,
+	destory_gold = 915,
+	trans_use_gold = 1000,
+	base = 95880,
+	id = 95891,
+	prev = 95890,
+	restore_gold = 3560,
+	level = 12,
+	trans_use_item = {
+		{
+			17044,
+			40
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			25
+		},
+		{
+			17044,
+			9
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			96
+		},
+		{
+			17044,
+			35
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95892] = {
+	next = 95893,
+	destory_gold = 1165,
+	trans_use_gold = 1200,
+	base = 95880,
+	id = 95892,
+	prev = 95891,
+	restore_gold = 4560,
+	level = 13,
+	trans_use_item = {
+		{
+			17044,
+			45
+		},
+		{
+			17990,
+			5
+		}
+	},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			25
+		},
+		{
+			17044,
+			19
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			96
+		},
+		{
+			17044,
+			75
+		}
+	}
+}
+
+_G.pg.base.equip_data_template[95893] = {
+	next = 0,
+	destory_gold = 1465,
+	trans_use_gold = 0,
+	base = 95880,
+	id = 95893,
+	prev = 95892,
+	restore_gold = 5760,
+	level = 14,
+	trans_use_item = {},
+	destory_item = {
+		{
+			17041,
+			3
+		},
+		{
+			17042,
+			8
+		},
+		{
+			17043,
+			25
+		},
+		{
+			17044,
+			30
+		}
+	},
+	restore_item = {
+		{
+			17041,
+			9
+		},
+		{
+			17042,
+			33
+		},
+		{
+			17043,
+			96
+		},
+		{
+			17044,
+			120
+		},
+		{
+			17990,
+			5
 		}
 	}
 }
