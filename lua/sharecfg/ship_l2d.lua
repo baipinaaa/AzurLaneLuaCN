@@ -176130,11 +176130,9 @@ end)()
 		revert_smooth = 250,
 		range = {
 			0,
-			999
+			4
 		},
 		action_trigger = {
-			circle = true,
-			target = 1,
 			type = 2
 		}
 	}
@@ -176171,7 +176169,7 @@ end)()
 		revert_smooth = 250,
 		range = {
 			0,
-			999
+			4
 		},
 		react_condition = {
 			idle_on = {
@@ -176191,7 +176189,8 @@ end)()
 			}
 		},
 		action_trigger = {
-			type = 7
+			type = 7,
+			max_reset = 1
 		}
 	}
 	pg.base.ship_l2d[30510303] = {
@@ -180650,7 +180649,7 @@ end)()
 		revert_smooth = 100,
 		range = {
 			0,
-			999
+			3
 		},
 		action_trigger = {
 			circle = true,
@@ -180735,7 +180734,7 @@ end)()
 		revert_smooth = 100,
 		range = {
 			0,
-			999
+			3
 		},
 		listener_data = {
 			type = 2,
@@ -180750,7 +180749,8 @@ end)()
 			}
 		},
 		action_trigger = {
-			type = 7
+			type = 7,
+			max_reset = 1
 		}
 	}
 	pg.base.ship_l2d[30510386] = {
@@ -216058,7 +216058,7 @@ end)()
 		revert_smooth = 100,
 		range = {
 			0,
-			999
+			3
 		},
 		listener_data = {
 			type = 2,
@@ -216073,7 +216073,8 @@ end)()
 			}
 		},
 		action_trigger = {
-			type = 7
+			type = 7,
+			max_reset = 1
 		}
 	}
 	pg.base.ship_l2d[29903591] = {
@@ -216110,7 +216111,7 @@ end)()
 		revert_smooth = 100,
 		range = {
 			0,
-			999
+			3
 		},
 		listener_data = {
 			type = 2,
@@ -216125,7 +216126,8 @@ end)()
 			}
 		},
 		action_trigger = {
-			type = 7
+			type = 7,
+			max_reset = 1
 		}
 	}
 	pg.base.ship_l2d[29903592] = {
@@ -245731,7 +245733,7 @@ end)()
 		revert_action_index = 0,
 		draw_able_name = "",
 		limit_time = 0.1,
-		mode = 2,
+		mode = 1,
 		relation_parameter = "",
 		gyro = 0,
 		gyro_x = 0,
@@ -245763,9 +245765,17 @@ end)()
 				{
 					1,
 					{
+						"TouchDrag18",
+						"TouchDrag19"
+					},
+					0.5
+				},
+				{
+					1,
+					{
 						"TouchDrag16"
 					},
-					0.2
+					-0.5
 				},
 				{
 					2,
@@ -247058,7 +247068,7 @@ end)()
 		revert_smooth = 100,
 		range = {
 			0,
-			999
+			3
 		},
 		listener_data = {
 			type = 2,
@@ -250053,7 +250063,7 @@ end)()
 		revert_smooth = 100,
 		range = {
 			0,
-			999
+			3
 		},
 		listener_data = {
 			type = 2,
@@ -250068,7 +250078,8 @@ end)()
 			}
 		},
 		action_trigger = {
-			type = 7
+			type = 7,
+			max_reset = 1
 		}
 	}
 	pg.base.ship_l2d[49911178] = {

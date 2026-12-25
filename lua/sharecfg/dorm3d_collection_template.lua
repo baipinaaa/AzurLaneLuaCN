@@ -5863,7 +5863,7 @@ end)()
 		}
 	}
 	pg.base.dorm3d_collection_template[2319] = {
-		text = "dorm3d_yuekecheng_chair",
+		text = "dorm3d_yuekecheng_bed",
 		name = "日用收纳柜",
 		award = 0,
 		time = 0,
