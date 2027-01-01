@@ -29125,7 +29125,6 @@ end)()
 		first_text = "",
 		tag = 0,
 		akashi_pick = 1,
-		time = "always",
 		sub_display = "",
 		skin_inquire_relation = 0,
 		first_pay_double = 0,
@@ -29137,6 +29136,32 @@ end)()
 				7,
 				304091,
 				1
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					9,
+					8
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					9,
+					16
+				},
+				{
+					23,
+					59,
+					59
+				}
 			}
 		},
 		limit_args = {},
@@ -29172,7 +29197,6 @@ end)()
 		first_text = "",
 		tag = 0,
 		akashi_pick = 1,
-		time = "always",
 		sub_display = "",
 		skin_inquire_relation = 0,
 		first_pay_double = 0,
@@ -29184,6 +29208,32 @@ end)()
 				7,
 				9600033,
 				1
+			}
+		},
+		time = {
+			{
+				{
+					2026,
+					9,
+					17
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2026,
+					9,
+					23
+				},
+				{
+					23,
+					59,
+					59
+				}
 			}
 		},
 		limit_args = {},
@@ -29219,7 +29269,6 @@ end)()
 		first_text = "",
 		tag = 0,
 		akashi_pick = 1,
-		time = "always",
 		sub_display = "",
 		skin_inquire_relation = 0,
 		first_pay_double = 0,
@@ -29231,6 +29280,32 @@ end)()
 				7,
 				801102,
 				1
+			}
+		},
+		time = {
+			{
+				{
+					2027,
+					1,
+					5
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2027,
+					1,
+					5
+				},
+				{
+					23,
+					59,
+					59
+				}
 			}
 		},
 		limit_args = {},
@@ -29266,7 +29341,6 @@ end)()
 		first_text = "",
 		tag = 0,
 		akashi_pick = 1,
-		time = "always",
 		sub_display = "",
 		skin_inquire_relation = 0,
 		first_pay_double = 0,
@@ -29278,6 +29352,32 @@ end)()
 				7,
 				805033,
 				1
+			}
+		},
+		time = {
+			{
+				{
+					2027,
+					1,
+					6
+				},
+				{
+					0,
+					0,
+					0
+				}
+			},
+			{
+				{
+					2027,
+					1,
+					6
+				},
+				{
+					23,
+					59,
+					59
+				}
 			}
 		},
 		limit_args = {},
